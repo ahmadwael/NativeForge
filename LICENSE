@@ -30,8 +30,8 @@ mandatory conditions:
    - Claim this project, its patches, Smali/Java hooks, native spoofing code,
      notification fix hooks, Settings UI integration, or derivative builds as
      your own original or self-made work.
-   - Remove, obscure, alter, or falsify copyright headers, author
-     attributions, or this LICENSE file.
+   - Remove, obscure, alter, or falsify copyright headers, author attributions,
+     or this LICENSE file.
    - Rebrand or rename the work to hide its origin or authorship.
 
 4. Notice Preservation & Modifications
@@ -45,7 +45,6 @@ mandatory conditions:
 5. Disclaimer of Warranty & Liability
    THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
    IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY,
-   FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. IN NO EVENT SHALL
-   THE AUTHOR (Jefino9488) OR CONTRIBUTORS BE LIABLE FOR ANY CLAIM, DAMAGES,
-   BOOT LOOPS, DATA LOSS, OR OTHER LIABILITY ARISING FROM THE USE OF THIS
-   SOFTWARE.
+   FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHOR (Jefino9488) OR CONTRIBUTORS BE LIABLE FOR ANY CLAIM, DAMAGES, BOOT
+   LOOPS, DATA LOSS, OR OTHER LIABILITY ARISING FROM THE USE OF THIS SOFTWARE.
