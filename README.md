@@ -38,3 +38,42 @@ The license imposes non-commercial and attribution requirements. No commercial u
 ## Documentation
 
 The project guide and detailed patch documentation are being prepared. Until they are complete, treat the repository as a development work-in-progress.
+
+## Credits & References
+
+NativeForge acknowledges the projects, tools, and people below. They were consulted as development references, implementation resources, or tooling; this list does not imply that their code is included in NativeForge.
+
+### Upstream project
+
+- **FrameworkForgePatcher — Jefino9488** ([repository](https://github.com/FrameworksForge/FrameworkForgePatcher)) — Original project and source of the upstream work on which NativeForge is based. The original author attribution and license are preserved.
+
+### Android integrity and spoofing references
+
+- **Play Integrity Fix [INJECT] — chiteroman, KOWX712** — Reference for PIF profile formats, build-property spoofing, and related Play Integrity implementation concepts.
+- **AlwaysStrong — Evokerr, JingMatrix, Enginex0, osm0sis, KOWX712** — Reference for Strong Integrity and keybox/attestation-related approaches.
+- **TrickyStoreOSS — beakthoven** ([repository](https://github.com/beakthoven/TrickyStoreOSS)) — Open-source KeyStore attestation project consulted for attestation behavior and implementation concepts.
+- **resetprop-rs (nativespoof_helper) — Enginex0** ([repository](https://github.com/Enginex0/resetprop-rs)) — Rust implementation of Android's `resetprop`, referenced for native system-property operations.
+
+### Framework and Settings references
+
+- **Obito (XdPreference Inject Module)** — Reference for injecting XML-based preferences into Android Settings.
+- **Kaorios Toolbox — hzzmonetvn** ([repository](https://github.com/hzzmonetvn/Kaorios-Toolbox)) — Reference for Android framework hook points and patching techniques.
+- **FLAG_SECURE and framework hook research** — Related upstream FrameworkForgePatcher work and the documented Android framework components provide the starting reference for capture-protection modifications.
+
+### Supporting projects and services
+
+- **Keybox Hub — hzzmonetvn** ([repository](https://github.com/hzzmonetvn/keyboxhub-web)) — Keybox discovery, status checking, certificate-chain inspection, and XML-related web tooling.
+- **get_the_canary_miner — Vagelis1608** ([repository](https://github.com/Vagelis1608/get_the_canary_miner)) — Automation for retrieving fingerprint information from Android Canary builds.
+- **Magisk / magiskpolicy — topjohnwu** ([repository](https://github.com/topjohnwu/Magisk)) — Magisk project and SELinux policy tooling used as a reference for policy inspection and modification workflows.
+
+### Build and packaging tools
+
+- **Apktool** — APK resource and manifest decoding/rebuilding.
+- **smali / baksmali** — Dalvik bytecode assembly and disassembly.
+- **zipalign** — APK alignment.
+- **KernelSU, APatch, and Magisk** — Android root and module ecosystems considered for deployment and packaging compatibility.
+
+### Development assistance
+
+- **ChatGPT — OpenAI** — Used as an AI-assisted tool for research, technical discussion, debugging, and development support. It is not a runtime dependency of NativeForge.
+
