@@ -41,7 +41,7 @@ The project guide and detailed patch documentation are being prepared. Until the
 
 ## Credits & References
 
-NativeForge acknowledges the projects, tools, and people below. They were consulted as development references, implementation resources, or tooling; this list does not imply that their code is included in NativeForge.
+NativeForge acknowledges the projects, tools, and people below. The entries distinguish implementation research from external tools and information sources. A credit does not, by itself, indicate that source code or files from that project are included in NativeForge.
 
 ### Upstream project
 
@@ -51,8 +51,8 @@ NativeForge acknowledges the projects, tools, and people below. They were consul
 
 - **Play Integrity Fix [INJECT] — chiteroman, KOWX712** — Reference for PIF profile formats, build-property spoofing, and related Play Integrity implementation concepts.
 - **AlwaysStrong — Evokerr, JingMatrix, Enginex0, osm0sis, KOWX712** — Reference for Strong Integrity and keybox/attestation-related approaches.
-- **TrickyStoreOSS — beakthoven** ([repository](https://github.com/beakthoven/TrickyStoreOSS)) — Open-source KeyStore attestation project consulted for attestation behavior and implementation concepts.
-- **resetprop-rs (nativespoof_helper) — Enginex0** ([repository](https://github.com/Enginex0/resetprop-rs)) — Rust implementation of Android's `resetprop`, referenced for native system-property operations.
+- **TrickyStoreOSS — beakthoven** ([repository](https://github.com/beakthoven/TrickyStoreOSS)) — Studied as an implementation reference for KeyStore attestation behavior and execution approaches. NativeForge uses its own implementation, adapted to NativeForge's architecture; this credit does not describe TrickyStoreOSS files as being copied into the project.
+- **resetprop-rs — Enginex0** ([repository](https://github.com/Enginex0/resetprop-rs)) — External tooling reference used during development for Android system-property operations; it is credited as a tool, not as the source of NativeForge implementation code.
 
 ### Framework and Settings references
 
@@ -60,11 +60,11 @@ NativeForge acknowledges the projects, tools, and people below. They were consul
 - **Kaorios Toolbox — hzzmonetvn** ([repository](https://github.com/hzzmonetvn/Kaorios-Toolbox)) — Reference for Android framework hook points and patching techniques.
 - **FLAG_SECURE and framework hook research** — Related upstream FrameworkForgePatcher work and the documented Android framework components provide the starting reference for capture-protection modifications.
 
-### Supporting projects and services
+### External tools and information sources
 
-- **Keybox Hub — hzzmonetvn** ([repository](https://github.com/hzzmonetvn/keyboxhub-web)) — Keybox discovery, status checking, certificate-chain inspection, and XML-related web tooling.
-- **get_the_canary_miner — Vagelis1608** ([repository](https://github.com/Vagelis1608/get_the_canary_miner)) — Automation for retrieving fingerprint information from Android Canary builds.
-- **Magisk / magiskpolicy — topjohnwu** ([repository](https://github.com/topjohnwu/Magisk)) — Magisk project and SELinux policy tooling used as a reference for policy inspection and modification workflows.
+- **Keybox Hub — hzzmonetvn** ([repository](https://github.com/hzzmonetvn/keyboxhub-web)) — External service used to obtain keybox-related information during development.
+- **get_the_canary_miner — Vagelis1608** ([repository](https://github.com/Vagelis1608/get_the_canary_miner)) — External tool used to retrieve information from Android Canary builds.
+- **Magisk / magiskpolicy — topjohnwu** ([repository](https://github.com/topjohnwu/Magisk)) — External tooling used for SELinux policy inspection and modification tasks.
 
 ### Build and packaging tools
 
