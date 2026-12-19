@@ -68,8 +68,9 @@ NativeForge acknowledges the projects, tools, and people below. The entries dist
 
 ### Build and packaging tools
 
-- **Apktool** — APK resource and manifest decoding/rebuilding.
-- **smali / baksmali** — Dalvik bytecode assembly and disassembly.
+- **Apktool** ([iBotPeaches/Apktool](https://github.com/iBotPeaches/Apktool)) — APK resource and manifest decoding/rebuilding.
+- **smali / baksmali / dexlib2** ([baksmali/smali](https://github.com/baksmali/smali)) — Dalvik bytecode disassembly, assembly, and DEX library support.
+- **APKEditor** ([REAndroid/APKEditor](https://github.com/REAndroid/APKEditor)) — APK editing and processing.
 - **zipalign** — APK alignment.
 - **KernelSU, APatch, and Magisk** — Android root and module ecosystems considered for deployment and packaging compatibility.
 
