@@ -66,6 +66,15 @@ NativeForge acknowledges the projects, tools, and people below. The entries dist
 - **get_the_canary_miner — Vagelis1608** ([repository](https://github.com/Vagelis1608/get_the_canary_miner)) — External tool used to retrieve information from Android Canary builds.
 - **Magisk / magiskpolicy — topjohnwu** ([repository](https://github.com/topjohnwu/Magisk)) — External tooling used for SELinux policy inspection and modification tasks.
 
+### Tools Developed by Ahmad Wael
+
+The following tools were independently developed by Ahmad Wael prior to NativeForge. They are used as supporting utilities in NativeForge's framework patching workflow and are not exclusive to this project.
+
+- **WSMALI (WaelOS Smali Tool)** — Advanced Smali modification utility supporting method and file targeting, ordered patch pipelines, relative block matching, placeholder capture and reuse, register adjustment, and method-body replacement.
+- **WDexSearcher** — Searches APK, JAR, DEX, and decoded DEX directories for classes, methods, opcodes, strings, and related references; can extract matching classes.
+- **WDexUpdater** — Adds or replaces classes inside DEX files.
+- **WArscTool** — Directly modifies APK `resources.arsc` data, including resource updates, language-resource operations, and entry addition or deletion.
+
 ### Build and packaging tools
 
 - **Apktool** ([iBotPeaches/Apktool](https://github.com/iBotPeaches/Apktool)) — APK resource and manifest decoding/rebuilding.
