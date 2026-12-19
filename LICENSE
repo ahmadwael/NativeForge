@@ -1,0 +1,51 @@
+FrameworkForgePatcher Non-Commercial Attribution License
+Copyright (c) 2026 Jefino9488
+Repository: https://github.com/Jefino9488/FrameworkForgePatcher
+
+Permission is hereby granted, free of charge, to any individual or community
+project to inspect, use, modify, and redistribute this software (source code,
+Smali/Java hooks, native libraries, scripts, XML resources, and generated
+artifacts), solely for FREE, non-commercial use, subject to the following
+mandatory conditions:
+
+1. Mandatory Credit & Attribution
+   Anyone who uses, forks, adapts, ports, bundles, or redistributes this
+   software — or releases ROMs, framework/APK patches, or Magisk / KernelSU /
+   APatch modules created with it — MUST provide clear, visible public credit
+   to "Jefino9488" and include a direct link to the upstream repository:
+   https://github.com/Jefino9488/FrameworkForgePatcher
+
+2. Strictly Non-Commercial (No Paid Distribution)
+   You may NOT:
+   - Sell, rent, lease, sublicense, or monetize this software or any modified
+     version, fork, patchset, or binary built from it.
+   - Include this software or its patched outputs in paid ROMs, paid builds,
+     VIP/donor-locked releases, paid modules, paid Telegram/Patreon channels,
+     or paid commercial products/services.
+   - Distribute this software or any derivative behind paywalls or commercial
+     gatekeeping without prior written permission from Jefino9488.
+
+3. No Claiming as Self-Made (Anti-Kang & No Misrepresentation)
+   You may NOT:
+   - Claim this project, its patches, Smali/Java hooks, native spoofing code,
+     notification fix hooks, Settings UI integration, or derivative builds as
+     your own original or self-made work.
+   - Remove, obscure, alter, or falsify copyright headers, author
+     attributions, or this LICENSE file.
+   - Rebrand or rename the work to hide its origin or authorship.
+
+4. Notice Preservation & Modifications
+   - Any redistribution or derivative work MUST include this LICENSE file and
+     the original copyright notice intact.
+   - Modified versions must clearly document the changes made and must remain
+     subject to these same non-commercial and attribution terms. You may not
+     relicense this work under commercial or credit-stripping terms without
+     explicit written approval from Jefino9488.
+
+5. Disclaimer of Warranty & Liability
+   THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. IN NO EVENT SHALL
+   THE AUTHOR (Jefino9488) OR CONTRIBUTORS BE LIABLE FOR ANY CLAIM, DAMAGES,
+   BOOT LOOPS, DATA LOSS, OR OTHER LIABILITY ARISING FROM THE USE OF THIS
+   SOFTWARE.
