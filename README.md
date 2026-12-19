@@ -45,4 +45,19 @@ The NativeForge credit is an additional attribution request; it does not amend o
 
 ## Credits
 
-See [CREDITS.md](CREDITS.md) for external references, supporting tools, and utilities developed by Ahmad Wael.
+- **FrameworkForgePatcher — Jefino9488:** Original upstream project and base for NativeForge.
+- **Play Integrity Fix [INJECT] — chiteroman, KOWX712:** PIF profile formats and spoofing concepts.
+- **AlwaysStrong — Evokerr, JingMatrix, Enginex0, osm0sis, KOWX712:** Strong Integrity and keybox/attestation approaches.
+- **TrickyStoreOSS — beakthoven:** KeyStore attestation behavior and implementation concepts; NativeForge has an independent implementation.
+- **resetprop-rs — Enginex0:** Reference tooling for Android system-property operations.
+- **Obito (XdPreference Inject Module):** XML preference injection into Android Settings.
+- **Kaorios Toolbox — hzzmonetvn:** Android framework hook points and patching techniques.
+- **Keybox Hub — hzzmonetvn:** Keybox-related information and checks.
+- **get_the_canary_miner — Vagelis1608:** Android Canary build information retrieval.
+- **Magisk / magiskpolicy — topjohnwu:** SELinux policy inspection and modification.
+- **WSMALI, WDexSearcher, WDexUpdater, WArscTool — Ahmad Wael:** Independently developed utilities for Smali, DEX, and APK resource editing.
+- **Apktool, smali/baksmali/dexlib2, APKEditor, zipalign:** APK and DEX processing/build tools.
+- **KernelSU and APatch:** Root and module ecosystems considered for deployment compatibility.
+- **ChatGPT — OpenAI:** AI-assisted research, debugging, and development support.
+
+For complete credits, source links, and details about how each project or tool was used, see [CREDITS.md](CREDITS.md).
