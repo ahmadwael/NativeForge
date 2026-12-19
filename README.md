@@ -2,7 +2,10 @@
 
 **Advanced Android Framework Modification & Patching Toolkit**
 
-NativeForge is a toolkit for modifying and patching Android framework components. It is under active development; its patch coverage, supported Android versions, device targets, and usage documentation are still being organized and verified.
+**Developer:** Ahmad Wael  
+**Repository:** [ahmadwael/NativeForge](https://github.com/ahmadwael/NativeForge)
+
+NativeForge is an independently maintained derivative project developed by **Ahmad Wael**, based on the upstream work of **Jefino9488** in FrameworkForgePatcher. NativeForge focuses on modifying and patching Android framework components. It is under active development; its patch coverage, supported Android versions, device targets, and usage documentation are still being organized and verified.
 
 ## Project scope
 
@@ -18,22 +21,33 @@ The exact patch list, compatibility matrix, prerequisites, and execution instruc
 
 NativeForge is currently in development. Do not assume that every feature is complete or compatible with every Android version, ROM, or device.
 
-## Attribution
+## Project authorship and attribution
 
-NativeForge is a derivative project based on work from **Jefino9488**.
+- **NativeForge developer:** [Ahmad Wael](https://github.com/ahmadwael)
+- **NativeForge repository:** [ahmadwael/NativeForge](https://github.com/ahmadwael/NativeForge)
+- **Original upstream project:** [FrameworkForgePatcher](https://github.com/FrameworksForge/FrameworkForgePatcher)
+- **Original upstream author:** [Jefino9488](https://github.com/Jefino9488)
+- **Upstream repository URL specified by its license:** https://github.com/Jefino9488/FrameworkForgePatcher
 
-- Original project: [FrameworkForgePatcher](https://github.com/FrameworksForge/FrameworkForgePatcher)
-- Original author repository (as specified by the upstream license): [Jefino9488/FrameworkForgePatcher](https://github.com/Jefino9488/FrameworkForgePatcher)
-
-The original copyright notice and license are retained. See [LICENSE](LICENSE) and [NOTICE](NOTICE.md).
-
-NativeForge contains further modifications and development by **Ahmad Wael**. This attribution does not claim authorship of the original upstream components.
+NativeForge contains further development, modifications, and project integration by **Ahmad Wael**. The original FrameworkForgePatcher work remains attributed to **Jefino9488**. The original copyright notice and license are retained in [LICENSE](LICENSE); see also [NOTICE.md](NOTICE.md).
 
 ## License
 
-NativeForge includes and remains subject to the original **FrameworkForgePatcher Non-Commercial Attribution License**. Read the complete [LICENSE](LICENSE) before using, modifying, or redistributing this project.
+NativeForge is distributed subject to the original **FrameworkForgePatcher Non-Commercial Attribution License**, which is preserved unchanged in [LICENSE](LICENSE). It requires non-commercial use, preservation of the original notice and license, documentation of modifications, and visible credit to **Jefino9488** with the upstream link specified in that license. Read the complete license before using, modifying, or redistributing NativeForge.
 
-The license imposes non-commercial and attribution requirements. No commercial use or relicensing is granted by this repository.
+No commercial use or relicensing is granted by this repository.
+
+## Reusing NativeForge
+
+If you reuse, fork, adapt, or redistribute NativeForge, retain the original [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md), document your changes, and comply with every condition of the upstream license.
+
+We also request that downstream projects preserve clear credit to both the NativeForge project and its upstream origin. The following attribution is recommended:
+
+> NativeForge — developed by **Ahmad Wael**: https://github.com/ahmadwael/NativeForge  
+> Based on FrameworkForgePatcher — created by **Jefino9488**: https://github.com/FrameworksForge/FrameworkForgePatcher  
+> Upstream license attribution link: https://github.com/Jefino9488/FrameworkForgePatcher
+
+The NativeForge credit above is an additional project attribution request; it does not replace, modify, or claim to add legal terms to the original upstream license.
 
 ## Documentation
 
