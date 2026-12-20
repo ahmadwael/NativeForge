@@ -1,4 +1,4 @@
-# NativeForge Guide
+# NativeForge Guide ( tested on HyperOS 4/Android 17 and HyperOS 3/Android 17)
 
 ## 1. Download and Setup
 
@@ -7,12 +7,14 @@
 
 ```bash
 termux-setup-storage
+```
 
-unzip -oq /storage/emulated/0/Download/NativeForgePatcher.zip -d NativeForgePatcher
+```bash
+unzip -oq /storage/emulated/0/Download/NativeForgePatcher.zip -d NativeForgePatcher && chmod -R +x NativeForgePatcher
+```
 
+```bash
 cd NativeForgePatcher
-
-chmod +x patch.sh
 ```
 
 > Make sure the ZIP file is located in your Android Download folder.
@@ -55,7 +57,7 @@ For the **Inside ROM** method, the following files are required:
 
 - `precompiled_sepolicy`
 
-**Source directory: `config`**
+**Source directory: `config: path/to/yourUnpackedRomFolder/config`**
 
 Replace `path/to/yourUnpackedRomFolder/config` with the actual config directory of your unpacked ROM.
 
@@ -111,6 +113,10 @@ If you selected **Inside ROM**, copy and replace the generated files in their co
 
 - `framework.jar`
 - `services.jar`
+
+**Destination: `system_ext/priv-app/Settings`**
+
+- `Settings.apk`
 
 **Destination: `system_ext/etc/selinux`**
 
