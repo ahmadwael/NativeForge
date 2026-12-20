@@ -1,4 +1,4 @@
-# NativeForge Guide ( tested on HyperOS 4/Android 17 and HyperOS 3/Android 17)
+# NativeForge Guide ( Tested on HyperOS 4/Android 17 and HyperOS 3/Android 16)
 
 ## 1. Download and Setup
 
