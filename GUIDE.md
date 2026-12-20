@@ -1,136 +1,148 @@
-# PATCH GUIDE
+# NativeForge Guide
 
-## 1. Download NativeForge
+## 1. Download and Setup
 
-Download `NativeForgePatcher.zip` from [Releases](https://github.com/ahmadwael/NativeForge/releases).
-
-## 2. Extract the archive using Termux
-
-After the download is complete, open Termux and run:
+1. Download `NativeForgePatcher.zip` from the Releases page.
+2. Open Termux and run the following commands:
 
 ```bash
-unzip -oq /storage/emulated/0/Download/NativeForgePatcher.zip -d NativeForgePatcher && chmod -R +x NativeForgePatcher
+termux-setup-storage
+
+unzip -oq /storage/emulated/0/Download/NativeForgePatcher.zip -d NativeForgePatcher
+
 cd NativeForgePatcher
+
+chmod +x patch.sh
 ```
 
-## 3. Copy the required files
+> Make sure the ZIP file is located in your Android Download folder.
 
-Go to the Termux folder and copy the needed files inside the `input_dir` folder.
+## 2. Prepare Input Files
 
-**The needed files are listed below this section.**
+Copy the required files into the `input_dir` folder.
+
+The required files depend on the installation method you intend to use. See the Required Input Files section below.
+
+## 3. Required Input Files
+
+### A. Root Module
+
+For the **Root Module** method, only these files are required:
+
+**Source directory: `system/framework`**
+
+- `framework.jar`
+- `services.jar`
+
+### B. Inside ROM
+
+For the **Inside ROM** method, the following files are required:
+
+**Source directory: `system/framework`**
+
+- `framework.jar`
+- `services.jar`
+
+**Source directory: `system_ext/priv-app/Settings`**
+
+- `Settings.apk`
+
+**Source directory: `system_ext/etc/selinux`**
+
+- `system_ext_sepolicy.cil`
+
+**Source directory: `odm/etc/selinux`**
+
+- `precompiled_sepolicy`
+
+**Source directory: `config`**
+
+Replace `path/to/yourUnpackedRomFolder/config` with the actual config directory of your unpacked ROM.
+
+- `system_ext_file_contexts`
+- `system_ext_fs_config`
+
+Copy all required files into `input_dir`.
 
 ## 4. Run NativeForge
 
-After copying all needed files, write in Termux:
+After copying the required files, execute:
 
 ```bash
 ./patch.sh
 ```
 
-## 5. Follow the script outputs
-
-**Important:** Follow the script outputs.
+Follow the script prompts carefully.
 
 The script will ask you to:
 
-1. Select Android Version.
-2. Choose whether you want to add the `Disable Secure Flag` patch.
-3. Select the used method:
+1. Select the Android version.
+2. Choose whether to apply the **Disable Secure Flag** patch.
+3. Select the installation method:
    - **Inside ROM**
-   - **Root module**
-4. Choose whether to patch `settings.apk` or not.
+   - **Root Module**
+4. Choose whether to patch `Settings.apk`.
 
-   **Important note:** If you patch `settings.apk`, you need to use apk protection remove or core patch.
+### Settings.apk Options
 
-   If not patching `settings.apk`, there's Native Mangaer app within the files you can use if you have root to customize NativeForge settings.
+If you choose to patch `Settings.apk`, you may need to remove APK protection or apply a Core Patch before using the modified APK.
 
-## 6. Find the patched files
+If you choose not to patch `Settings.apk`, you can use the included **Native Manager** application to customize NativeForge settings. Root access is required.
 
-After the patch is done, all files will be in the `out_dir` folder.
+> Important: Follow the script's output and instructions throughout the patching process.
 
-## Automatic tool installation
+## 5. Output Files
 
-The script will automatically install needed tools if not installed, then patch files.
+After the patching process completes successfully, the generated files will be available in:
 
-**Needed tools:**
+```text
+out_dir/
+```
+
+### Root Module
+
+If you selected **Root Module**, no manual file replacement inside the ROM is required.
+
+### Inside ROM
+
+If you selected **Inside ROM**, copy and replace the generated files in their corresponding locations:
+
+**Destination: `system/framework`**
+
+- `framework.jar`
+- `services.jar`
+
+**Destination: `system_ext/etc/selinux`**
+
+- `system_ext_sepolicy.cil`
+
+**Destination: `odm/etc/selinux`**
+
+- `precompiled_sepolicy`
+
+**Destination: `system_ext/etc/init`**
+
+- `init.nativespoof.ext.rc`
+
+**Destination: `system_ext/xbin`**
+
+- `nativespoof_helper`
+
+**Destination: `system/lib64`**
+
+- `libnativespoof.so`
+
+Replace the corresponding files in your unpacked ROM with the generated files from `out_dir`.
+
+## 6. Automatic Environment Setup
+
+NativeForge automatically checks for and installs the required tools through `setup_environment.sh` when they are missing.
+
+### Required Tools
 
 - Java
 - `smali.jar`
 - `baksmali.jar`
 - `apkeditor.jar`
 
----
-
-# NEEDED FILES
-
-Copy the files listed below to the `input_dir` folder.
-
-## 1. For Root module use
-
-You only need the following files.
-
-**From:** `system/framework`
-
-1. `framework.jar`
-2. `services.jar`
-
-## 2. For Inside ROM use
-
-**From:** `system/framework`
-
-1. `framework.jar`
-2. `services.jar`
-
-**From:** `/system_ext/priv-app/Settings`
-
-1. `settings.apk`
-
-**From:** `system_ext/etc/selinux`
-
-1. `system_ext_sepolicy.cil`
-
-**From:** `odm/etc/selinux`
-
-1. `precompiled_sepolicy`
-
-**From:** `path/to/yourUnpackedRomFolder/config`
-
-Replace `path/to/yourUnpackedRomFolder/config` with the real config folder path.
-
-1. `system_ext_file_contexts`
-2. `system_ext_fs_config`
-
----
-
-# AFTER PATCHING
-
-## Copy and replace files from `out_dir`
-
-For Root module use, you don't need to copy anything.
-
-Only if you chose **Inside ROM**, copy and replace the files listed below.
-
-**To:** `system/framework`
-
-1. `framework.jar`
-2. `services.jar`
-
-**To:** `system_ext/etc/selinux`
-
-1. `system_ext_sepolicy.cil`
-
-**To:** `odm/etc/selinux`
-
-1. `precompiled_sepolicy`
-
-**To:** `system_ext/etc/init`
-
-1. `init.nativespoof.ext.rc`
-
-**To:** `system_ext/xbin`
-
-1. `nativespoof_helper`
-
-**To:** `system/lib64`
-
-1. `libnativespoof.so`
+You do not need to install these tools manually if the automatic environment setup completes successfully.
