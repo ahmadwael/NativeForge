@@ -10,6 +10,10 @@ NativeForge is an Android framework modification and patching toolkit. It is an 
 Original project: [FrameworkForgePatcher](https://github.com/FrameworksForge/FrameworkForgePatcher)  
 Upstream license attribution link: [Jefino9488/FrameworkForgePatcher](https://github.com/Jefino9488/FrameworkForgePatcher)
 
+## Documentation
+
+- [NativeForge Usage Guide](GUIDE.md) — setup, input preparation, running the patcher, and reviewing output.
+
 ## Scope
 
 Current development focuses on:
