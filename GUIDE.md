@@ -140,6 +140,71 @@ If you selected **Inside ROM**, copy and replace the generated files in their co
 
 Replace the corresponding files in your unpacked ROM with the generated files from `out_dir`.
 
+### ART/ODEX Cleanup
+
+After replacing the modified JAR files, delete the corresponding ART/ODEX cache files listed below if they exist.
+
+Check the following directories:
+
+- `system/framework`
+- `system/framework/arm`
+- `system/framework/arm64`
+- `system/framework/oat`
+- `system_ext/framework`
+- `system_ext/framework/oat`
+
+The following filenames must be deleted wherever they are found within these directories:
+
+**Framework**
+
+```text
+framework.jar.fsv_meta
+framework.jar.prof
+framework.jar.prof.fsv_meta
+boot-framework.odex
+boot-framework.vdex
+boot-framework.oat
+boot-framework.art
+boot-framework.odex.fsv_meta
+boot-framework.vdex.fsv_meta
+boot-framework.oat.fsv_meta
+boot-framework.art.fsv_meta
+```
+
+**Services**
+
+```text
+services.jar.fsv_meta
+services.jar.prof
+services.jar.prof.fsv_meta
+services.odex
+services.vdex
+services.oat
+services.art
+services.odex.fsv_meta
+services.vdex.fsv_meta
+services.oat.fsv_meta
+services.art.fsv_meta
+```
+
+**MIUI Services**
+
+```text
+miui-services.jar.fsv_meta
+miui-services.jar.prof
+miui-services.jar.prof.fsv_meta
+miui-services.odex
+miui-services.vdex
+miui-services.oat
+miui-services.art
+miui-services.odex.fsv_meta
+miui-services.vdex.fsv_meta
+miui-services.oat.fsv_meta
+miui-services.art.fsv_meta
+```
+
+> **Important:** Delete only the listed cache and metadata files if they exist. Do not delete the original JAR files.
+
 ## 6. Automatic Environment Setup
 
 NativeForge automatically checks for and installs the required tools through `setup_environment.sh` when they are missing.
