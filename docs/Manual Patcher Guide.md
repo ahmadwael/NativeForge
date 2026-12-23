@@ -24,11 +24,75 @@ Landroid/security/NativeForge/NativeForgeHook;
 
 Make sure the injected NativeForge DEX contains this exact class and the methods referenced below. Class names and package paths are case-sensitive.
 
-## 2. Patch framework.jar
+## 2. Understanding WSMALI Register Placeholders
+
+The automatic patcher uses register placeholders in its WSMALI `-al` (anchor/match) and `-il` (insertion) patterns. These placeholders let the patcher reuse the actual register names found in the target Smali method instead of hardcoding register names such as `v5` or `v6`.
+
+### Placeholder mapping
+
+- `REGVP` refers to the first matched local `v` register.
+- `REGVP#2` refers to the second matched local `v` register.
+- `REGVP#3` refers to the third matched local `v` register.
+- Continue with `REGVP#4`, `REGVP#5`, and so on when additional matched local `v` registers are needed.
+- When the same register appears more than once in the match pattern, it refers to the same captured register; it does not become a new register just because it appears again.
+- Parameter registers written as `p0`, `p1`, etc. remain parameter registers and are not counted as local `v` registers in the example below.
+
+The numbering follows the order in which distinct local `v` registers are captured from the matched instruction sequence. Use the same placeholder in the insertion pattern whenever you need to refer to that captured register again.
+
+### Example: Reusing registers from a matched instruction sequence
+
+Suppose the original Smali contains:
+
+```smali
+invoke-interface {v5, v6, p1}, Lcom/android/server/wm/WindowManagerServiceStub;->notAllowCaptureDisplay(Lcom/android/server/wm/RootWindowContainer;I)Z
+move-result v5
+```
+
+The corresponding WSMALI anchor pattern can use placeholders:
+
+```smali
+invoke-interface {REGVP, REGVP, REGVP}, Lcom/android/server/wm/WindowManagerServiceStub;->notAllowCaptureDisplay(Lcom/android/server/wm/RootWindowContainer;I)Z
+move-result REGVP
+```
+
+For this match, the captured local registers are:
+
+| Placeholder | Resolved register |
+|---|---|
+| `REGVP` | `v5` |
+| `REGVP#2` | `v6` |
+
+The parameter register `p1` is not treated as another local `v` register. The repeated `v5` in `move-result v5` still refers to `REGVP`.
+
+You can then write the insertion pattern using the captured registers:
+
+```smali
+invoke-static {}, Landroid/security/NativeForge/NativeForgeHook;->isDisableSecureWindowEnabled()Z
+move-result REGVP#2
+if-eqz REGVP#2, :cond_skipHook
+const/4 REGVP, 0x0
+:cond_skipHook
+```
+
+After placeholder resolution, the inserted Smali becomes:
+
+```smali
+invoke-static {}, Landroid/security/NativeForge/NativeForgeHook;->isDisableSecureWindowEnabled()Z
+move-result v6
+if-eqz v6, :cond_skipHook
+const/4 v5, 0x0
+:cond_skipHook
+```
+
+Here, `v5` remains the result register used by the original `move-result`, while `v6` is used to hold the NativeForge hook result. This allows the inserted code to override the original result without overwriting it before the condition is evaluated.
+
+**Important:** Placeholders are resolved from the registers captured by the actual `-al` match. Before relying on a numbered placeholder, inspect the target Smali sequence and confirm which local registers are captured and in what order. Do not assume that a placeholder maps to the same register number across different Android or ROM builds.
+
+## 3. Patch framework.jar
 
 Apply the following changes to the indicated classes and methods.
 
-### 2.1 Import the NativeForge DEX
+### 3.1 Import the NativeForge DEX
 
 Before making any framework Smali changes, import the NativeForge DEX file named `classesNative.dex` into `framework.jar`.
 
@@ -39,7 +103,7 @@ Before making any framework Smali changes, import the NativeForge DEX file named
 
 Importing the DEX first ensures that the NativeForge hook class is included in the framework JAR while you apply the Smali calls that reference it. Keep the DEX from the same NativeForge release as the other runtime files.
 
-### 2.2 Initialize NativeForge
+### 3.2 Initialize NativeForge
 
 **Class:** `Landroid/app/ActivityThread;`
 
@@ -60,7 +124,7 @@ invoke-static {v9}, Landroid/security/NativeForge/NativeForgeHook;->init(Ljava/l
 
 Use the actual source register from the `iput-object` instruction in your framework version. In the example above, that register is `v9`.
 
-### 2.3 Intercept System Feature Checks
+### 3.3 Intercept System Feature Checks
 
 **Class:** `Landroid/app/ApplicationPackageManager;`
 
@@ -87,7 +151,7 @@ return v0
 
 Ensure that `v0` is a valid local register. If necessary, increase the method's local-register count without changing the parameter references.
 
-### 2.4 Intercept System Properties
+### 3.4 Intercept System Properties
 
 **Class:** `Landroid/os/SystemProperties;`
 
@@ -159,7 +223,7 @@ return v0
 
 Use a label that is unique within each method. Ensure `v0` is a valid local register in each method.
 
-### 2.5 Intercept Key-Pair Generation
+### 3.5 Intercept Key-Pair Generation
 
 **Class:** `Landroid/security/keystore2/AndroidKeyStoreKeyPairGeneratorSpi;`
 
@@ -182,7 +246,7 @@ return-object v1
 
 The example uses `v1`, matching the current patch script. Confirm that this local register is available in the target method; adjust the local-register count if required.
 
-### 2.6 Modify the Certificate Chain
+### 3.6 Modify the Certificate Chain
 
 **Class:** `Landroid/security/keystore2/AndroidKeyStoreSpi;`
 
@@ -209,7 +273,7 @@ move-result-object v3
 
 Keep the existing return instruction after the inserted block.
 
-### 2.7 Make Build Fields Mutable (Android 17+)
+### 3.7 Make Build Fields Mutable (Android 17+)
 
 The current patch script performs these field changes only when the selected Android version is **17+**.
 
@@ -261,7 +325,7 @@ For Android 17+, remove `final` from these fields:
 
 Do not add fields that do not already exist in the target Android build. Verify the original declarations before editing them.
 
-## 3. Patch services.jar
+## 4. Patch services.jar
 
 ### 3.1 Add App-Hiding Hook
 
@@ -398,7 +462,7 @@ return-void
 
 For all four methods, ensure the referenced local registers exist, and use a unique label within each method.
 
-## 4. Add NativeForge Runtime Files
+## 5. Add NativeForge Runtime Files
 
 Copy the matching files from the same NativeForge release into the ROM:
 
@@ -410,7 +474,7 @@ Copy the matching files from the same NativeForge release into the ROM:
 
 Use the exact file names shown above. These are the names used by the current patch script.
 
-## 5. SELinux and File Metadata
+## 6. SELinux and File Metadata
 
 The automatic patch script delegates the helper's SELinux integration to `spoof_BL.sh`. The main script provided for this guide does not contain the policy rules or file-context/fs-config edits performed by that helper.
 
@@ -425,13 +489,13 @@ For a complete manual ROM build, make sure the corresponding changes for `native
 
 Use the matching changes produced by the project's `spoof_BL.sh` workflow for your target ROM. The exact rules and entries must match the helper binary's SELinux domain, file type, and execution context.
 
-## 6. Settings Integration
+## 7. Settings Integration
 
 The main patch script delegates the Settings preference integration to `warsc_add_pif_preference.sh` and then injects the Settings spoof DEX. Those resource and Settings-specific changes are not defined in the main script shown here, so this guide does not invent manual Settings.apk patch instructions.
 
 If you do not patch `Settings.apk`, use the included `Native-Manager.apk` to configure NativeForge. Native Manager requires root access.
 
-## 7. Finalize the ROM
+## 8. Finalize the ROM
 
 1. Rebuild `framework.jar` and `services.jar` after all Smali and DEX changes.
 2. Replace the corresponding files in the unpacked ROM.
