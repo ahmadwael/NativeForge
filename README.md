@@ -16,7 +16,7 @@ Upstream license attribution link: [Jefino9488/FrameworkForgePatcher](https://gi
 
 ## Scope
 
-Current development focuses on:
+NativeForge provides:
 
 - Native spoofing and Play Integrity-related framework modifications.
 - `FLAG_SECURE`-related framework modifications.
@@ -24,7 +24,9 @@ Current development focuses on:
 
 ## Status
 
-**In development.** Features, Android-version compatibility, device support, and documentation are still being developed and verified. Do not assume universal compatibility.
+**Ready for release — public release coming soon.**
+
+Compatibility may vary depending on the Android version, device, and ROM implementation. Do not assume universal compatibility.
 
 ## License
 
