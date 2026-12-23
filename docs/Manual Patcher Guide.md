@@ -481,57 +481,51 @@ Use the exact file names shown above. These are the names used by the current pa
 
 ## 6. SELinux and File Metadata
 
-The automatic patcher performs the helper's SELinux integration in two parts: it updates the compiled policy when the corresponding input is available, and it updates the system_ext policy and file-metadata files.
+Three changes are required to integrate `nativeforgehelper` into the ROM's SELinux policy and filesystem metadata.
 
-### 6.1 Update the Compiled SELinux Policy
+### 6.1 Update `precompiled_sepolicy`
 
-When `SEPOLICY_FILE_DIR` is set, the script loads that policy with `MAGISKPOLICY` and checks the printed rules for an `init` rule targeting `system_perf_init_exec` that includes both `execute` and `execute_no_trans`.
-
-If such a rule is not found, the script injects:
-
-```text
-allow init system_perf_init_exec file { ioctl read getattr lock map execute open watch watch_reads execute_no_trans }
-```
-
-The resulting policy is saved to:
-
-```text
-$PRECOMPILED_SEPOLICY_OUT/precompiled_sepolicy
-```
-
-The script then reloads the output policy and verifies that the matching rule contains both execution permissions. If `SEPOLICY_FILE_DIR` is not set, this compiled-policy step is skipped.
-
-### 6.2 Update the system_ext Policy and Metadata
-
-When the input file referenced by `SYSTEM_EXT_SEPOLICY` exists, the script copies the three input files to their corresponding output directories:
-
-- `SYSTEM_EXT_SEPOLICY` — system_ext SELinux policy source.
-- `SYSTEM_EXT_CONFIG_FILE_CONTEXTS` — system_ext file contexts.
-- `SYSTEM_EXT_FS_CONFIG` — system_ext filesystem metadata.
-
-It then checks for this exact policy rule:
+Use `MAGISKPOLICY` to add or modify the policy rule in the compiled `precompiled_sepolicy` so that it contains the following rule:
 
 ```text
 (allow init system_perf_init_exec (file (ioctl read getattr lock map execute open watch watch_reads execute_no_trans)))
 ```
 
-If the exact rule is not present, the script replaces the matching existing `allow init system_perf_init_exec (file (...))` line with the rule above. It then adds the helper's file context and filesystem metadata entries:
+Verify the resulting policy with `MAGISKPOLICY --print-rules` and make sure the rule includes the permissions shown above.
+
+### 6.2 Modify `system_ext_sepolicy.cil`
+
+In the ROM's extracted `system_ext_sepolicy.cil`, find the existing rule beginning with:
+
+```text
+(allow init system_perf_init_exec (file
+```
+
+Modify that existing rule so that it becomes exactly:
+
+```text
+(allow init system_perf_init_exec (file (ioctl read getattr lock map execute open watch watch_reads execute_no_trans)))
+```
+
+This is a modification of the existing rule, not an additional rule. Do not leave the old rule alongside the modified one.
+
+### 6.3 Update ROM File Contexts and Filesystem Metadata
+
+In the extracted ROM's `system_ext_file_contexts`, add:
 
 ```text
 /system_ext/xbin/nativeforgehelper u:object_r:system_perf_init_exec:s0
-system_ext/xbin/nativeforgehelper 0 0 0755
 ```
 
-The helper filename in these entries is taken from the actual `NATIVE_HELPER` input file.
+In the extracted ROM's `system_ext_fs_config`, add:
 
-**Important checks:**
+```text
+/system_ext/xbin/nativeforgehelper 0 0 0755
+```
 
-- The source policy must already contain a matching `allow init system_perf_init_exec (file (...))` line for the script's `sed` replacement to work. If it does not, the replacement will not insert a new rule and the subsequent verification will fail.
-- If the exact policy rule is already present, the script skips the entire update branch, including the file-context and fs-config additions. Check that both metadata entries already exist in the output files in this case.
-- Confirm that the output file-context and fs-config files contain one correct entry for the helper. Avoid duplicate entries when applying the changes manually or rerunning a modified workflow.
-- If the `SYSTEM_EXT_SEPOLICY` input does not exist, this system_ext policy and metadata step is skipped.
+These entries ensure that the helper receives the required SELinux file context, ownership, and permissions when the ROM is repacked.
 
-After applying the changes, verify the compiled policy, system_ext policy source, file context, and fs-config output that will actually be included in the ROM. The helper must be installed at `system_ext/xbin/nativeforgehelper` with mode `0755` and owner/group `0:0`.
+No other SELinux policy or file-metadata changes are required for this integration.
 
 ## 7. Settings Integration
 
