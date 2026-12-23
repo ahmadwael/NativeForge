@@ -217,7 +217,7 @@ NativeForge automatically checks for and installs the required tools through `se
 
 ### Required Tools
 
-- Java
+- `Java`
 - `smali.jar`
 - `baksmali.jar`
 - `apkeditor.jar`
