@@ -63,8 +63,8 @@ The NativeForge credit is an additional attribution request; it does not amend o
 ## Credits
 
 - [**FrameworkForgePatcher — Jefino9488**](https://github.com/FrameworksForge/FrameworkForgePatcher) — Original upstream project and base for NativeForge.
-- **Play Integrity Fix [INJECT] — chiteroman, KOWX712** — PIF profile formats and spoofing concepts.
-- **AlwaysStrong — Evokerr, JingMatrix, Enginex0, osm0sis, KOWX712** — Strong Integrity and keybox/attestation approaches.
+- [**Play Integrity Fix [INJECT]**](https://github.com/jyotidwi/PlayIntegrityFix) — chiteroman, KOWX712 — PIF profile formats and spoofing concepts.
+- [**AlwaysStrong**](https://gitlab.com/Evokerr/AlwaysStrong) — Evokerr, JingMatrix, Enginex0, osm0sis, KOWX712 — Strong Integrity and keybox/attestation approaches.
 - [**TrickyStoreOSS — beakthoven**](https://github.com/beakthoven/TrickyStoreOSS) — KeyStore attestation behavior and implementation concepts; NativeForge has an independent implementation.
 - [**resetprop-rs — Enginex0**](https://github.com/Enginex0/resetprop-rs) — Reference tooling for Android system-property operations.
 - **Obito (XdPreference Inject Module)** — XML preference injection into Android Settings.
