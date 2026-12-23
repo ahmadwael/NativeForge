@@ -30,41 +30,66 @@ The automatic patcher uses register placeholders in its WSMALI `-al` (anchor/mat
 
 ### Placeholder mapping
 
-- `REGVP` refers to the first matched local `v` register.
-- `REGVP#2` refers to the second matched local `v` register.
-- `REGVP#3` refers to the third matched local `v` register.
-- Continue with `REGVP#4`, `REGVP#5`, and so on when additional matched local `v` registers are needed.
-- When the same register appears more than once in the match pattern, it refers to the same captured register; it does not become a new register just because it appears again.
-- Parameter registers written as `p0`, `p1`, etc. remain parameter registers and are not counted as local `v` registers in the example below.
+- `REGVP` refers to the first distinct register captured by the `-al` match.
+- `REGVP#2` refers to the second distinct register captured by the match.
+- `REGVP#3` refers to the third distinct register captured by the match.
+- Continue with `REGVP#4`, `REGVP#5`, and so on when additional distinct registers are captured.
+- **Both local registers (`v0`, `v1`, etc.) and parameter registers (`p0`, `p1`, etc.) are counted.** A `p` register is not excluded from the sequence.
+- A register is counted only on its first appearance. If the same register appears again later in the matched instructions, it keeps its original placeholder; it does not get a new number.
 
-The numbering follows the order in which distinct local `v` registers are captured from the matched instruction sequence. Use the same placeholder in the insertion pattern whenever you need to refer to that captured register again.
+The numbering follows the order of first appearance of distinct register names in the matched `-al` instruction sequence. The placeholder refers to that same captured register when used in the `-il` insertion pattern. Therefore, the actual register represented by a placeholder can change between framework versions, while the placeholder mapping remains based on the matched sequence.
 
-### Example: Reusing registers from a matched instruction sequence
+### Example 1: App-Hiding Hook register mapping
 
-Suppose the original Smali contains:
+Suppose the matched Smali sequence in `ComputerEngine.smali` contains:
+
+```smali
+invoke-virtual {p0, v3, v2}, Lcom/android/server/pm/ComputerEngine;->isCallerSameApp(Ljava/lang/String;I)Z
+move-result v3
+if-eqz v3, :cond_xxx
+return v1
+:cond_xxx
+```
+
+The distinct registers are captured in this order:
+
+| First appearance | Placeholder | Register |
+|---:|---|---|
+| 1 | `REGVP` | `p0` |
+| 2 | `REGVP#2` | `v3` |
+| 3 | `REGVP#3` | `v2` |
+| 4 | `REGVP#4` | `v1` |
+
+The later occurrences of `v3` are still `REGVP#2`; they do not create another placeholder. In this match, the caller UID register is `v2`, so it is represented by `REGVP#3`.
+
+The App-Hiding hook needs that captured caller UID register as its first argument. Its insertion pattern should therefore refer to `REGVP#3` rather than hardcoding `v2`:
+
+```smali
+invoke-static {REGVP#3, REGVP, REGVP#4}, Landroid/security/NativeForge/NativeForgeHook;->shouldHideApp(ILjava/lang/String;I)Z
+```
+
+This illustrates the important point: if another framework version uses a different register for the caller UID in the matched sequence, `REGVP#3` resolves to that version's captured register, and the hook call automatically uses it.
+
+**Note:** The table above describes the register order for the shown instruction sequence. When writing a real WSMALI pattern, make sure the `-al` pattern captures the registers you intend to reuse, and use the corresponding placeholders in `-il`. Do not infer a placeholder from a register's role or numeric suffix alone.
+
+### Example 2: WindowManagerService captureDisplay
+
+Suppose the matched Smali sequence is:
 
 ```smali
 invoke-interface {v5, v6, p1}, Lcom/android/server/wm/WindowManagerServiceStub;->notAllowCaptureDisplay(Lcom/android/server/wm/RootWindowContainer;I)Z
 move-result v5
 ```
 
-The corresponding WSMALI anchor pattern can use placeholders:
-
-```smali
-invoke-interface {REGVP, REGVP, REGVP}, Lcom/android/server/wm/WindowManagerServiceStub;->notAllowCaptureDisplay(Lcom/android/server/wm/RootWindowContainer;I)Z
-move-result REGVP
-```
-
-For this match, the captured local registers are:
+The first appearances are `v5`, `v6`, and `p1`, so the mapping is:
 
 | Placeholder | Resolved register |
 |---|---|
 | `REGVP` | `v5` |
 | `REGVP#2` | `v6` |
+| `REGVP#3` | `p1` |
 
-The parameter register `p1` is not treated as another local `v` register. The repeated `v5` in `move-result v5` still refers to `REGVP`.
-
-You can then write the insertion pattern using the captured registers:
+The repeated `v5` in `move-result v5` remains `REGVP`. The insertion pattern can use `REGVP#2` for the hook result and `REGVP` to override the original result:
 
 ```smali
 invoke-static {}, Landroid/security/NativeForge/NativeForgeHook;->isDisableSecureWindowEnabled()Z
@@ -74,7 +99,7 @@ const/4 REGVP, 0x0
 :cond_skipHook
 ```
 
-After placeholder resolution, the inserted Smali becomes:
+For the example above, this resolves to:
 
 ```smali
 invoke-static {}, Landroid/security/NativeForge/NativeForgeHook;->isDisableSecureWindowEnabled()Z
@@ -84,9 +109,26 @@ const/4 v5, 0x0
 :cond_skipHook
 ```
 
-Here, `v5` remains the result register used by the original `move-result`, while `v6` is used to hold the NativeForge hook result. This allows the inserted code to override the original result without overwriting it before the condition is evaluated.
+If another framework version instead contains:
 
-**Important:** Placeholders are resolved from the registers captured by the actual `-al` match. Before relying on a numbered placeholder, inspect the target Smali sequence and confirm which local registers are captured and in what order. Do not assume that a placeholder maps to the same register number across different Android or ROM builds.
+```smali
+invoke-interface {v3, v2, p1}, Lcom/android/server/wm/WindowManagerServiceStub;->notAllowCaptureDisplay(Lcom/android/server/wm/RootWindowContainer;I)Z
+move-result v3
+```
+
+then the mapping changes to `REGVP = v3`, `REGVP#2 = v2`, and `REGVP#3 = p1`. The same insertion pattern now resolves to:
+
+```smali
+invoke-static {}, Landroid/security/NativeForge/NativeForgeHook;->isDisableSecureWindowEnabled()Z
+move-result v2
+if-eqz v2, :cond_skipHook
+const/4 v3, 0x0
+:cond_skipHook
+```
+
+This is why the insertion pattern should use placeholders: it follows the registers captured from the current target method instead of assuming fixed register names.
+
+**Important:** Always derive the mapping from the exact `-al` match used by the patch command. The examples explain the placeholder numbering; they do not replace checking the target method's actual matched instructions and register allocation.
 
 ## 3. Patch framework.jar
 
