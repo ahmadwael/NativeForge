@@ -12,7 +12,7 @@ Upstream license attribution link: [Jefino9488/FrameworkForgePatcher](https://gi
 
 ## Documentation
 
-- [NativeForge Usage Guide](docs/GUIDE.md) — setup, input preparation, running the patcher, and reviewing output.
+- [Automatic Patcher Guide](docs/Automatic%20Patcher%20Guide.md) — setup, required input files, running the patcher, and replacing the generated files.
 
 ## Scope
 
