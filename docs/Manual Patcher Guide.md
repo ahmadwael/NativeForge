@@ -327,7 +327,7 @@ Do not add fields that do not already exist in the target Android build. Verify 
 
 ## 4. Patch services.jar
 
-### 3.1 Add App-Hiding Hook
+### 4.1 Add App-Hiding Hook
 
 **Class:** `Lcom/android/server/pm/ComputerEngine;`
 
@@ -374,7 +374,7 @@ This follows the register mapping used by the current patch script: `v2` is the 
 
 Check the target method's register layout before inserting the block. If the required local registers are not available, increase the local-register count and ensure that no live values are overwritten. Keep the existing method flow after the skip label.
 
-### 3.2 Optional: Disable Secure Flag Hooks
+### 4.2 Optional: Disable Secure Flag Hooks
 
 Apply this subsection only if you want the **Disable Secure Flag (Remove screenshots restriction)** feature.
 
