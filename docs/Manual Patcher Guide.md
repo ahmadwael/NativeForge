@@ -58,17 +58,29 @@ The distinct registers are captured in this order:
 | 1 | `REGVP` | `p0` |
 | 2 | `REGVP#2` | `v3` |
 | 3 | `REGVP#3` | `v2` |
-| 4 | `REGVP#4` | `v1` |
+
 
 The later occurrences of `v3` are still `REGVP#2`; they do not create another placeholder. In this match, the caller UID register is `v2`, so it is represented by `REGVP#3`.
 
-The App-Hiding hook needs that captured caller UID register as its first argument. Its insertion pattern should therefore refer to `REGVP#3` rather than hardcoding `v2`:
+In the App-Hiding insertion, the hook's first argument must use the captured caller UID register. The insertion block first prepares the other two arguments: it copies `p5` into `v5`, then obtains the package name into `v3`. The hook call therefore uses `REGVP#3` for its first argument and the registers prepared by the inserted instructions for the remaining arguments:
 
 ```smali
-invoke-static {REGVP#3, REGVP, REGVP#4}, Landroid/security/NativeForge/NativeForgeHook;->shouldHideApp(ILjava/lang/String;I)Z
+move v5, p5
+
+invoke-interface {p1}, Lcom/android/server/pm/pkg/PackageStateInternal;->getPackageName()Ljava/lang/String;
+
+move-result-object v3
+
+invoke-static {REGVP#3, v3, v5}, Landroid/security/NativeForge/NativeForgeHook;->shouldHideApp(ILjava/lang/String;I)Z
 ```
 
-This illustrates the important point: if another framework version uses a different register for the caller UID in the matched sequence, `REGVP#3` resolves to that version's captured register, and the hook call automatically uses it.
+With the shown match, `REGVP#3` resolves to `v2`, producing the hook call:
+
+```smali
+invoke-static {v2, v3, v5}, Landroid/security/NativeForge/NativeForgeHook;->shouldHideApp(ILjava/lang/String;I)Z
+```
+
+If another framework version uses a different register for the caller UID in the matched sequence, `REGVP#3` resolves to that version's captured register. The insertion pattern therefore follows the target method instead of hardcoding `v2`.
 
 **Note:** The table above describes the register order for the shown instruction sequence. When writing a real WSMALI pattern, make sure the `-al` pattern captures the registers you intend to reuse, and use the corresponding placeholders in `-il`. Do not infer a placeholder from a register's role or numeric suffix alone.
 
