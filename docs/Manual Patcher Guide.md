@@ -28,7 +28,18 @@ Make sure the injected NativeForge DEX contains this exact class and the methods
 
 Apply the following changes to the indicated classes and methods.
 
-### 2.1 Initialize NativeForge
+### 2.1 Import the NativeForge DEX
+
+Before making any framework Smali changes, import the NativeForge DEX file named `classesNative.dex` into `framework.jar`.
+
+1. Open the original `framework.jar` with your DEX/JAR editing tool.
+2. Add `classesNative.dex` as a DEX entry inside the JAR. Do not replace the existing `classes.dex`.
+3. Save the JAR and verify that `classesNative.dex` is present in it.
+4. Continue with the framework Smali modifications below, using the hook descriptor and method signatures provided in this guide.
+
+Importing the DEX first ensures that the NativeForge hook class is included in the framework JAR while you apply the Smali calls that reference it. Keep the DEX from the same NativeForge release as the other runtime files.
+
+### 2.7 Initialize NativeForge
 
 **Class:** `Landroid/app/ActivityThread;`
 
@@ -49,7 +60,7 @@ invoke-static {v9}, Landroid/security/NativeForge/NativeForgeHook;->init(Ljava/l
 
 Use the actual source register from the `iput-object` instruction in your framework version. In the example above, that register is `v9`.
 
-### 2.2 Intercept System Feature Checks
+### 2.7 Intercept System Feature Checks
 
 **Class:** `Landroid/app/ApplicationPackageManager;`
 
@@ -76,7 +87,7 @@ return v0
 
 Ensure that `v0` is a valid local register. If necessary, increase the method's local-register count without changing the parameter references.
 
-### 2.3 Intercept System Properties
+### 2.7 Intercept System Properties
 
 **Class:** `Landroid/os/SystemProperties;`
 
@@ -148,7 +159,7 @@ return v0
 
 Use a label that is unique within each method. Ensure `v0` is a valid local register in each method.
 
-### 2.4 Intercept Key-Pair Generation
+### 2.7 Intercept Key-Pair Generation
 
 **Class:** `Landroid/security/keystore2/AndroidKeyStoreKeyPairGeneratorSpi;`
 
@@ -171,7 +182,7 @@ return-object v1
 
 The example uses `v1`, matching the current patch script. Confirm that this local register is available in the target method; adjust the local-register count if required.
 
-### 2.5 Modify the Certificate Chain
+### 2.7 Modify the Certificate Chain
 
 **Class:** `Landroid/security/keystore2/AndroidKeyStoreSpi;`
 
@@ -198,7 +209,7 @@ move-result-object v3
 
 Keep the existing return instruction after the inserted block.
 
-### 2.6 Make Build Fields Mutable (Android 17+)
+### 2.7 Make Build Fields Mutable (Android 17+)
 
 The current patch script performs these field changes only when the selected Android version is **17+**.
 
@@ -249,16 +260,6 @@ For Android 17+, remove `final` from these fields:
 - `SECURITY_PATCH:Ljava/lang/String;` — preserve its existing `whitelist` annotation.
 
 Do not add fields that do not already exist in the target Android build. Verify the original declarations before editing them.
-
-### 2.7 Inject the NativeForge DEX
-
-After completing the framework Smali changes:
-
-1. Rebuild the modified classes into the framework DEX/JAR structure.
-2. Inject the NativeForge DEX (named `classesNative.dex` in the manual instructions) into `framework.jar` as a new DEX file.
-3. Confirm that the resulting JAR contains both the modified framework classes and the NativeForge hook class.
-
-The DEX must match the hook class descriptor and method signatures used in the inserted Smali calls.
 
 ## 3. Patch services.jar
 
