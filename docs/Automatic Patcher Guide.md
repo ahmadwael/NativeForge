@@ -29,6 +29,8 @@ The required files depend on the installation method you intend to use. See the 
 
 ## 3. Required Input Files
 
+**` ALWAYS RECOMMENDED TO USE INSIDE ROM METHOD FOR BETTER RESULTS ROOT MODE WORKS OF COURSE BUT INSIDE ROM MORE COMPATIBLE `**
+
 ### A. Root Module
 
 For the **Root Module** method, only these files are required:
