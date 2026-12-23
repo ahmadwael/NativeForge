@@ -1,5 +1,8 @@
 {
   "keyboxes": {
     "keyboxhub-web": "https://keybox.hzzmonet.io.vn/api/status"
+  },
+  "repositories": {
+    "canary_miner": "https://api.github.com/repos/Vagelis1608/get_the_canary_miner/contents"
   }
 }
