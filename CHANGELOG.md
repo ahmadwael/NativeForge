@@ -2,9 +2,7 @@
 
 All notable NativeForge changes will be documented in this file.
 
-The project is currently under development.
-
-## Unreleased
+NativeForge is ready and will be released soon.
 
 ### Features
 - NativeForge spoofing and integrity control interface in Android Settings.
