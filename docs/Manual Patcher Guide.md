@@ -24,123 +24,20 @@ Landroid/security/NativeForge/NativeForgeHook;
 
 Make sure the injected NativeForge DEX contains this exact class and the methods referenced below. Class names and package paths are case-sensitive.
 
-## 2. Understanding WSMALI Register Placeholders
+## 2. Register Selection
 
-The automatic patcher uses register placeholders in its WSMALI `-al` (anchor/match) and `-il` (insertion) patterns. These placeholders let the patcher reuse the actual register names found in the target Smali method instead of hardcoding register names such as `v5` or `v6`.
+Some hooks must reuse registers that already exist in the target Smali method. Register names can differ between ROM or Android versions, so do not copy register numbers from an example without checking your own method.
 
-### Placeholder mapping
-
-- `REGVP` refers to the first distinct register captured by the `-al` match.
-- `REGVP#2` refers to the second distinct register captured by the match.
-- `REGVP#3` refers to the third distinct register captured by the match.
-- Continue with `REGVP#4`, `REGVP#5`, and so on when additional distinct registers are captured.
-- **Both local registers (`v0`, `v1`, etc.) and parameter registers (`p0`, `p1`, etc.) are counted.** A `p` register is not excluded from the sequence.
-- A register is counted only on its first appearance. If the same register appears again later in the matched instructions, it keeps its original placeholder; it does not get a new number.
-
-The numbering follows the order of first appearance of distinct register names in the matched `-al` instruction sequence. The placeholder refers to that same captured register when used in the `-il` insertion pattern. Therefore, the actual register represented by a placeholder can change between framework versions, while the placeholder mapping remains based on the matched sequence.
-
-### Example 1: App-Hiding Hook register mapping
-
-Suppose the matched Smali sequence in `ComputerEngine.smali` contains:
+Find the value required by the hook in the nearby original instructions, then use the register that currently holds that value. For example, if the original instruction stores its result in `v5`:
 
 ```smali
-invoke-virtual {p0, v3, v2}, Lcom/android/server/pm/ComputerEngine;->isCallerSameApp(Ljava/lang/String;I)Z
-move-result v3
-if-eqz v3, :cond_xxx
-return v1
-:cond_xxx
-```
-
-The distinct registers are captured in this order:
-
-| First appearance | Placeholder | Register |
-|---:|---|---|
-| 1 | `REGVP` | `p0` |
-| 2 | `REGVP#2` | `v3` |
-| 3 | `REGVP#3` | `v2` |
-
-
-The later occurrences of `v3` are still `REGVP#2`; they do not create another placeholder. In this match, the caller UID register is `v2`, so it is represented by `REGVP#3`.
-
-In the App-Hiding insertion, the hook's first argument must use the captured caller UID register. The insertion block first prepares the other two arguments: it copies `p5` into `v5`, then obtains the package name into `v3`. The hook call therefore uses `REGVP#3` for its first argument and the registers prepared by the inserted instructions for the remaining arguments:
-
-```smali
-move v5, p5
-
-invoke-interface {p1}, Lcom/android/server/pm/pkg/PackageStateInternal;->getPackageName()Ljava/lang/String;
-
-move-result-object v3
-
-invoke-static {REGVP#3, v3, v5}, Landroid/security/NativeForge/NativeForgeHook;->shouldHideApp(ILjava/lang/String;I)Z
-```
-
-With the shown match, `REGVP#3` resolves to `v2`, producing the hook call:
-
-```smali
-invoke-static {v2, v3, v5}, Landroid/security/NativeForge/NativeForgeHook;->shouldHideApp(ILjava/lang/String;I)Z
-```
-
-If another framework version uses a different register for the caller UID in the matched sequence, `REGVP#3` resolves to that version's captured register. The insertion pattern therefore follows the target method instead of hardcoding `v2`.
-
-**Note:** The table above describes the register order for the shown instruction sequence. When writing a real WSMALI pattern, make sure the `-al` pattern captures the registers you intend to reuse, and use the corresponding placeholders in `-il`. Do not infer a placeholder from a register's role or numeric suffix alone.
-
-### Example 2: WindowManagerService captureDisplay
-
-Suppose the matched Smali sequence is:
-
-```smali
-invoke-interface {v5, v6, p1}, Lcom/android/server/wm/WindowManagerServiceStub;->notAllowCaptureDisplay(Lcom/android/server/wm/RootWindowContainer;I)Z
 move-result v5
 ```
 
-The first appearances are `v5`, `v6`, and `p1`, so the mapping is:
+and the hook must replace that result, write the replacement into `v5` as well. The hook's temporary result must use a different available register.
 
-| Placeholder | Resolved register |
-|---|---|
-| `REGVP` | `v5` |
-| `REGVP#2` | `v6` |
-| `REGVP#3` | `p1` |
+The two hooks below show how to identify the required registers in the original instructions. Other hooks in this guide use fixed method parameters or local registers and do not require this register-tracing explanation.
 
-The repeated `v5` in `move-result v5` remains `REGVP`. The insertion pattern can use `REGVP#2` for the hook result and `REGVP` to override the original result:
-
-```smali
-invoke-static {}, Landroid/security/NativeForge/NativeForgeHook;->isDisableSecureWindowEnabled()Z
-move-result REGVP#2
-if-eqz REGVP#2, :cond_skipHook
-const/4 REGVP, 0x0
-:cond_skipHook
-```
-
-For the example above, this resolves to:
-
-```smali
-invoke-static {}, Landroid/security/NativeForge/NativeForgeHook;->isDisableSecureWindowEnabled()Z
-move-result v6
-if-eqz v6, :cond_skipHook
-const/4 v5, 0x0
-:cond_skipHook
-```
-
-If another framework version instead contains:
-
-```smali
-invoke-interface {v3, v2, p1}, Lcom/android/server/wm/WindowManagerServiceStub;->notAllowCaptureDisplay(Lcom/android/server/wm/RootWindowContainer;I)Z
-move-result v3
-```
-
-then the mapping changes to `REGVP = v3`, `REGVP#2 = v2`, and `REGVP#3 = p1`. The same insertion pattern now resolves to:
-
-```smali
-invoke-static {}, Landroid/security/NativeForge/NativeForgeHook;->isDisableSecureWindowEnabled()Z
-move-result v2
-if-eqz v2, :cond_skipHook
-const/4 v3, 0x0
-:cond_skipHook
-```
-
-This is why the insertion pattern should use placeholders: it follows the registers captured from the current target method instead of assuming fixed register names.
-
-**Important:** Always derive the mapping from the exact `-al` match used by the patch command. The examples explain the placeholder numbering; they do not replace checking the target method's actual matched instructions and register allocation.
 
 ## 3. Patch framework.jar
 
@@ -424,7 +321,31 @@ return v4
 :cond_nativeforge_skip
 ```
 
-This follows the register mapping used by the current patch script: `v2` is the caller UID value from the matched caller-check sequence, `v3` holds the package name, and `p5` is copied into a local register before the hook call.
+#### How to select the registers
+
+The first argument of `shouldHideApp(ILjava/lang/String;I)Z` must be the caller UID. In the original `isCallerSameApp` call, the UID is the integer argument passed after the package-name string.
+
+For example:
+
+```smali
+invoke-virtual {p0, v3, v2}, Lcom/android/server/pm/ComputerEngine;->isCallerSameApp(Ljava/lang/String;I)Z
+move-result v3
+if-eqz v3, :cond_xxx
+return v1
+:cond_xxx
+```
+
+Here, `v2` is the caller UID because it is the integer argument to `isCallerSameApp`. Therefore, the first argument of the NativeForge hook must use `v2`:
+
+```smali
+invoke-static {v2, v3, v5}, Landroid/security/NativeForge/NativeForgeHook;->shouldHideApp(ILjava/lang/String;I)Z
+```
+
+The other two arguments are prepared by the inserted code: `p1` is used to obtain the target package name, which is stored in `v3`, and `p5` is copied into `v5`.
+
+If your ROM uses different register names in the `isCallerSameApp` call, identify the register carrying the integer caller UID and use that register as the hook's first argument. Do not assume it will always be `v2`.
+
+
 
 Check the target method's register layout before inserting the block. If the required local registers are not available, increase the local-register count and ensure that no live values are overwritten. Keep the existing method flow after the skip label.
 
@@ -476,7 +397,45 @@ const/4 vY, 0x0
 :cond_nativeforge_skip
 ```
 
-Here, `vX` must be a free local register for the hook's boolean result, and `vY` must be the same register used by the original `move-result` for `notAllowCaptureDisplay`. When the feature is enabled, the original restriction result is overridden with `false`.
+#### How to select the registers
+
+The hook must replace the boolean result produced by `notAllowCaptureDisplay`. Therefore, the register used by the original `move-result` must also be used by `const/4 ... 0x0` in the inserted hook. The other register used by the hook's `move-result` stores the feature-enabled check and must be a suitable temporary register.
+
+Example 1 — original method:
+
+```smali
+invoke-interface {v5, v6, p1}, Lcom/android/server/wm/WindowManagerServiceStub;->notAllowCaptureDisplay(Lcom/android/server/wm/RootWindowContainer;I)Z
+move-result v5
+```
+
+The original result is in `v5`, so the inserted hook uses `v5` for the override and `v6` for the feature check:
+
+```smali
+invoke-static {}, Landroid/security/NativeForge/NativeForgeHook;->isDisableSecureWindowEnabled()Z
+move-result v6
+if-eqz v6, :cond_nativeforge_skip
+const/4 v5, 0x0
+:cond_nativeforge_skip
+```
+
+Example 2 — if the same call uses different registers:
+
+```smali
+invoke-interface {v3, v2, p1}, Lcom/android/server/wm/WindowManagerServiceStub;->notAllowCaptureDisplay(Lcom/android/server/wm/RootWindowContainer;I)Z
+move-result v3
+```
+
+The original result is now in `v3`, and the second register in the invoke list is `v2`. The hook must therefore use `v2` for its feature check and `v3` for the override:
+
+```smali
+invoke-static {}, Landroid/security/NativeForge/NativeForgeHook;->isDisableSecureWindowEnabled()Z
+move-result v2
+if-eqz v2, :cond_nativeforge_skip
+const/4 v3, 0x0
+:cond_nativeforge_skip
+```
+
+Use the registers from your own `captureDisplay` method. In particular, do not assume that the original result register is always `v5`. Also verify that the temporary register used for the feature check can safely be overwritten at this point in the method.
 
 **Class:** `Lcom/android/server/wm/WindowState;`
 
