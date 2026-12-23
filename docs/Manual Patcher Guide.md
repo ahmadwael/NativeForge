@@ -4,6 +4,9 @@
 
 This guide describes the manual framework-patching steps represented by the current NativeForge patch script. It is intended for users who want to apply the framework and services hooks themselves instead of running the automatic patcher.
 
+> **Recommendation:** It is recommended to use the **[Automatic Patcher Guide](Automatic%20Patcher%20Guide.md)** and the automatic patcher whenever possible. The automatic method is easier and handles the patching steps for you. Use this manual guide if you prefer to apply the changes yourself or need to customize the process.
+
+
 
 ## 1. Requirements and Preparation
 
