@@ -302,13 +302,11 @@ return v1
 The condition label may have a different name in your build. Insert the following block immediately after the target label:
 
 ```smali
-move v5, p5
-
 invoke-interface {p1}, Lcom/android/server/pm/pkg/PackageStateInternal;->getPackageName()Ljava/lang/String;
 
 move-result-object v3
 
-invoke-static {v2, v3, v5}, Landroid/security/NativeForge/NativeForgeHook;->shouldHideApp(ILjava/lang/String;I)Z
+invoke-static {v2, v3, p5}, Landroid/security/NativeForge/NativeForgeHook;->shouldHideApp(ILjava/lang/String;I)Z
 
 move-result v4
 
@@ -341,7 +339,7 @@ Here, `v2` is the caller UID because it is the integer argument to `isCallerSame
 invoke-static {v2, v3, v5}, Landroid/security/NativeForge/NativeForgeHook;->shouldHideApp(ILjava/lang/String;I)Z
 ```
 
-The other two arguments are prepared by the inserted code: `p1` is used to obtain the target package name, which is stored in `v3`, and `p5` is copied into `v5`.
+The other two arguments are prepared by the inserted code: `p1` is used to obtain the target package name, which is stored in `v3`, and `p5`.
 
 If your ROM uses different register names in the `isCallerSameApp` call, identify the register carrying the integer caller UID and use that register as the hook's first argument. Do not assume it will always be `v2`.
 
@@ -357,7 +355,7 @@ Apply this subsection only if you want the **Disable Secure Flag (Remove screens
 
 **Method:** `isScreenCaptureAllowed(I)Z`
 
-Insert at the beginning of the method:
+Insert at the beginning of the method: increase `.registers` by 1
 
 ```smali
 invoke-static {}, Landroid/security/NativeForge/NativeForgeHook;->isDisableSecureWindowEnabled()Z
@@ -439,7 +437,7 @@ Use the registers from your own `captureDisplay` method. In particular, do not a
 
 **Class:** `Lcom/android/server/wm/WindowState;`
 
-**Method:** `isSecureLocked()Z`
+**Method:** `isSecureLocked()Z` increase `.registers` by 1
 
 Insert at the beginning of the method:
 
@@ -457,7 +455,7 @@ return v0
 :cond_nativeforge_skip
 ```
 
-**Method:** `setSecureLocked`
+**Method:** `setSecureLocked` increase `.registers` by 1
 
 Insert at the beginning of the method:
 
