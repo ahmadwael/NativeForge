@@ -4,7 +4,6 @@
 
 This guide describes the manual framework-patching steps represented by the current NativeForge patch script. It is intended for users who want to apply the framework and services hooks themselves instead of running the automatic patcher.
 
-> **Important:** The hook class names, method signatures, and file names below follow the current patch script. Do not mix them with older instructions that use `NativeSpoofHook`, `libnativespoof.so`, or `nativespoof_helper`.
 
 ## 1. Requirements and Preparation
 
