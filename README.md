@@ -13,6 +13,7 @@ Upstream license attribution link: [Jefino9488/FrameworkForgePatcher](https://gi
 ## Documentation
 
 - [Automatic Patcher Guide](docs/Automatic%20Patcher%20Guide.md) — setup, required input files, running the patcher, and replacing the generated files.
+- [Manual Patcher Guide](docs/Manual%20Patcher%20Guide.md) — manual framework and services patching, runtime files, and ROM integration.
 
 ## Scope
 
