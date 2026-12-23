@@ -46,12 +46,7 @@ Apply the following changes to the indicated classes and methods.
 
 Before making any framework Smali changes, import the NativeForge DEX file named `classesNative.dex` into `framework.jar`.
 
-1. Open the original `framework.jar` with your DEX/JAR editing tool.
-2. Add `classesNative.dex` as a DEX entry inside the JAR. Do not replace the existing `classes.dex`.
-3. Save the JAR and verify that `classesNative.dex` is present in it.
-4. Continue with the framework Smali modifications below, using the hook descriptor and method signatures provided in this guide.
-
-Importing the DEX first ensures that the NativeForge hook class is included in the framework JAR while you apply the Smali calls that reference it. Keep the DEX from the same NativeForge release as the other runtime files.
+Importing the DEX first ensures that the NativeForge hook class is included in the framework JAR while you apply the Smali calls that reference it.
 
 ### 3.2 Initialize NativeForge
 
@@ -335,7 +330,7 @@ return v1
 Here, `v2` is the caller UID because it is the integer argument to `isCallerSameApp`. Therefore, the first argument of the NativeForge hook must use `v2`:
 
 ```smali
-invoke-static {v2, v3, v5}, Landroid/security/NativeForge/NativeForgeHook;->shouldHideApp(ILjava/lang/String;I)Z
+invoke-static {v2, v3, p5}, Landroid/security/NativeForge/NativeForgeHook;->shouldHideApp(ILjava/lang/String;I)Z
 ```
 
 The other two arguments are prepared by the inserted code: `p1` is used to obtain the target package name, which is stored in `v3`, and `p5`.
@@ -436,9 +431,9 @@ Use the registers from your own `captureDisplay` method. In particular, do not a
 
 **Class:** `Lcom/android/server/wm/WindowState;`
 
-**Method:** `isSecureLocked()Z` increase `.registers` by 1
+**Method:** `isSecureLocked()Z`
 
-Insert at the beginning of the method:
+Insert at the beginning of the method: increase `.registers` by 1
 
 ```smali
 invoke-static {}, Landroid/security/NativeForge/NativeForgeHook;->isDisableSecureWindowEnabled()Z
@@ -454,9 +449,9 @@ return v0
 :cond_nativeforge_skip
 ```
 
-**Method:** `setSecureLocked` increase `.registers` by 1
+**Method:** `setSecureLocked`
 
-Insert at the beginning of the method:
+Insert at the beginning of the method: increase `.registers` by 1
 
 ```smali
 invoke-static {}, Landroid/security/NativeForge/NativeForgeHook;->isDisableSecureWindowEnabled()Z
