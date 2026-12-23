@@ -481,24 +481,118 @@ Use the exact file names shown above. These are the names used by the current pa
 
 ## 6. SELinux and File Metadata
 
-The automatic patch script delegates the helper's SELinux integration to `spoof_BL.sh`. The main script provided for this guide does not contain the policy rules or file-context/fs-config edits performed by that helper.
+The automatic patcher performs the helper's SELinux integration in two parts: it updates the compiled policy when the corresponding input is available, and it updates the system_ext policy and file-metadata files.
 
-Therefore, the exact SELinux changes cannot be safely reconstructed from the main script alone. Do not guess or omit the required policy integration.
+### 6.1 Update the Compiled SELinux Policy
 
-For a complete manual ROM build, make sure the corresponding changes for `nativeforgehelper` are applied to the ROM's SELinux policy and file metadata, including the relevant:
+When `SEPOLICY_FILE_DIR` is set, the script loads that policy with `MAGISKPOLICY` and checks the printed rules for an `init` rule targeting `system_perf_init_exec` that includes both `execute` and `execute_no_trans`.
 
-- `system_ext_sepolicy.cil`
-- `precompiled_sepolicy`
-- `system_ext_file_contexts`
-- `system_ext_fs_config`
+If such a rule is not found, the script injects:
 
-Use the matching changes produced by the project's `spoof_BL.sh` workflow for your target ROM. The exact rules and entries must match the helper binary's SELinux domain, file type, and execution context.
+```text
+allow init system_perf_init_exec file { ioctl read getattr lock map execute open watch watch_reads execute_no_trans }
+```
+
+The resulting policy is saved to:
+
+```text
+$PRECOMPILED_SEPOLICY_OUT/precompiled_sepolicy
+```
+
+The script then reloads the output policy and verifies that the matching rule contains both execution permissions. If `SEPOLICY_FILE_DIR` is not set, this compiled-policy step is skipped.
+
+### 6.2 Update the system_ext Policy and Metadata
+
+When the input file referenced by `SYSTEM_EXT_SEPOLICY` exists, the script copies the three input files to their corresponding output directories:
+
+- `SYSTEM_EXT_SEPOLICY` — system_ext SELinux policy source.
+- `SYSTEM_EXT_CONFIG_FILE_CONTEXTS` — system_ext file contexts.
+- `SYSTEM_EXT_FS_CONFIG` — system_ext filesystem metadata.
+
+It then checks for this exact policy rule:
+
+```text
+(allow init system_perf_init_exec (file (ioctl read getattr lock map execute open watch watch_reads execute_no_trans)))
+```
+
+If the exact rule is not present, the script replaces the matching existing `allow init system_perf_init_exec (file (...))` line with the rule above. It then adds the helper's file context and filesystem metadata entries:
+
+```text
+/system_ext/xbin/nativeforgehelper u:object_r:system_perf_init_exec:s0
+system_ext/xbin/nativeforgehelper 0 0 0755
+```
+
+The helper filename in these entries is taken from the actual `NATIVE_HELPER` input file.
+
+**Important checks:**
+
+- The source policy must already contain a matching `allow init system_perf_init_exec (file (...))` line for the script's `sed` replacement to work. If it does not, the replacement will not insert a new rule and the subsequent verification will fail.
+- If the exact policy rule is already present, the script skips the entire update branch, including the file-context and fs-config additions. Check that both metadata entries already exist in the output files in this case.
+- Confirm that the output file-context and fs-config files contain one correct entry for the helper. Avoid duplicate entries when applying the changes manually or rerunning a modified workflow.
+- If the `SYSTEM_EXT_SEPOLICY` input does not exist, this system_ext policy and metadata step is skipped.
+
+After applying the changes, verify the compiled policy, system_ext policy source, file context, and fs-config output that will actually be included in the ROM. The helper must be installed at `system_ext/xbin/nativeforgehelper` with mode `0755` and owner/group `0:0`.
 
 ## 7. Settings Integration
 
-The main patch script delegates the Settings preference integration to `warsc_add_pif_preference.sh` and then injects the Settings spoof DEX. Those resource and Settings-specific changes are not defined in the main script shown here, so this guide does not invent manual Settings.apk patch instructions.
+The Settings integration adds a preference that opens NativeForge's `SpoofSettingsFragment`.
 
-If you do not patch `Settings.apk`, use the included `Native-Manager.apk` to configure NativeForge. Native Manager requires root access.
+### 7.1 Target Resource
+
+The script extracts this resource from the original Settings APK:
+
+```text
+res/xml/other_personal_settings.xml
+```
+
+It expects exactly one `PreferenceCategory` whose key is:
+
+```text
+special_feature_category
+```
+
+The preference key used for the NativeForge entry is:
+
+```text
+device_spoof_pif_settings
+```
+
+The script stops if the target category is missing or appears more than once, or if the preference key already exists.
+
+### 7.2 Add the NativeForge Preference
+
+Inside the target `PreferenceCategory`, the script inserts this preference:
+
+```xml
+<com.android.settingslib.miuisettings.preference.Preference
+    android:key="device_spoof_pif_settings"
+    android:title="NativeForge Settings"
+    android:summary="Manage PIF, Play Integrity, Bootloader spoof, App spoofing, and HMA"
+    android:fragment="com.android.settings.NativeForge.SpoofSettingsFragment"
+    settings:showRightArrow="true"/>
+```
+
+The preference points to:
+
+```text
+com.android.settings.NativeForge.SpoofSettingsFragment
+```
+
+The Settings build being patched must therefore include the matching NativeForge Settings implementation. The script validates that the inserted preference occurs exactly once and that the expected attributes and closing `PreferenceScreen` tag are present.
+
+### 7.3 Rebuild the Settings APK
+
+After validating the edited XML, the script reinjects it into the Settings APK at `res/xml`, producing:
+
+```text
+$SETTINGS_APP_OUT/Settings.apk
+```
+
+It then injects the NativeForge Settings XML resource file referenced by `NATIVE_SETTINGS_FILE` into the output APK's `res/xml` directory.
+
+The resulting APK must contain both the updated `other_personal_settings.xml` and the injected NativeForge Settings XML resource. Use the generated `Settings.apk` when replacing the ROM's Settings application.
+
+If you do not patch `Settings.apk`, use the included `Native-Manager.apk` to configure NativeForge instead. Native Manager requires root access.
 
 ## 8. Finalize the ROM
 
