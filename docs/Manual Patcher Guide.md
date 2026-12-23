@@ -529,33 +529,25 @@ No other SELinux policy or file-metadata changes are required for this integrati
 
 ## 7. Settings Integration
 
-The Settings integration adds a preference that opens NativeForge's `SpoofSettingsFragment`.
+The Settings integration requires modifying the existing Settings resources and importing the NativeForge Settings DEX.
 
-### 7.1 Target Resource
+### 7.1 Modify `other_personal_settings.xml`
 
-The script extracts this resource from the original Settings APK:
+Open:
 
 ```text
 res/xml/other_personal_settings.xml
 ```
 
-It expects exactly one `PreferenceCategory` whose key is:
+Find the following `PreferenceCategory`:
 
-```text
-special_feature_category
+```xml
+<PreferenceCategory
+    android:title="@string/miui_special_feature"
+    android:key="special_feature_category">
 ```
 
-The preference key used for the NativeForge entry is:
-
-```text
-device_spoof_pif_settings
-```
-
-The script stops if the target category is missing or appears more than once, or if the preference key already exists.
-
-### 7.2 Add the NativeForge Preference
-
-Inside the target `PreferenceCategory`, the script inserts this preference:
+Insert the NativeForge preference immediately after the opening `PreferenceCategory` tag:
 
 ```xml
 <com.android.settingslib.miuisettings.preference.Preference
@@ -566,28 +558,40 @@ Inside the target `PreferenceCategory`, the script inserts this preference:
     settings:showRightArrow="true"/>
 ```
 
-The preference points to:
+### 7.2 Add `device_spoof_pif_settings.xml`
+
+Add the file `device_spoof_pif_settings.xml` to the Settings APK resource directory:
 
 ```text
-com.android.settings.NativeForge.SpoofSettingsFragment
+res/xml/device_spoof_pif_settings.xml
 ```
 
-The Settings build being patched must therefore include the matching NativeForge Settings implementation. The script validates that the inserted preference occurs exactly once and that the expected attributes and closing `PreferenceScreen` tag are present.
+### 7.3 Update `resources.arsc`
 
-### 7.3 Rebuild the Settings APK
+Register the new XML resource in `resources.arsc`.
 
-After validating the edited XML, the script reinjects it into the Settings APK at `res/xml`, producing:
+In the `xml` section, add the resource path:
 
-```text
-$SETTINGS_APP_OUT/Settings.apk
+```xml
+<path name="device_spoof_pif_settings">res/xml/device_spoof_pif_settings.xml</path>
 ```
 
-It then injects the NativeForge Settings XML resource file referenced by `NATIVE_SETTINGS_FILE` into the output APK's `res/xml` directory.
+In `type-info`, add an entry for the same resource name and assign the next available resource ID according to the existing ID sequence:
 
-The resulting APK must contain both the updated `other_personal_settings.xml` and the injected NativeForge Settings XML resource. Use the generated `Settings.apk` when replacing the ROM's Settings application.
+```xml
+<entry id="0x7xxxxxxxx" name="device_spoof_pif_settings" />
+```
 
-If you do not patch `Settings.apk`, use the included `Native-Manager.apk` to configure NativeForge instead. Native Manager requires root access.
+The ID above is a placeholder. Determine the correct ID from the target APK's existing resource entries and maintain the resource ID sequence; do not copy the placeholder literally.
 
+### 7.4 Import `classesSettings.dex`
+
+Import `classesSettings.dex` into the Settings APK.
+
+This is the only DEX file that needs to be imported for the Settings integration. Do not import `classesNative.dex` here; that DEX belongs to the `framework.jar` integration described in Section 3.
+
+After completing these steps, rebuild the Settings APK and use it in the ROM.
+ 
 ## 8. Finalize the ROM
 
 1. Rebuild `framework.jar` and `services.jar` after all Smali and DEX changes.
