@@ -39,7 +39,7 @@ Before making any framework Smali changes, import the NativeForge DEX file named
 
 Importing the DEX first ensures that the NativeForge hook class is included in the framework JAR while you apply the Smali calls that reference it. Keep the DEX from the same NativeForge release as the other runtime files.
 
-### 2.7 Initialize NativeForge
+### 2.2 Initialize NativeForge
 
 **Class:** `Landroid/app/ActivityThread;`
 
@@ -60,7 +60,7 @@ invoke-static {v9}, Landroid/security/NativeForge/NativeForgeHook;->init(Ljava/l
 
 Use the actual source register from the `iput-object` instruction in your framework version. In the example above, that register is `v9`.
 
-### 2.7 Intercept System Feature Checks
+### 2.3 Intercept System Feature Checks
 
 **Class:** `Landroid/app/ApplicationPackageManager;`
 
@@ -87,7 +87,7 @@ return v0
 
 Ensure that `v0` is a valid local register. If necessary, increase the method's local-register count without changing the parameter references.
 
-### 2.7 Intercept System Properties
+### 2.4 Intercept System Properties
 
 **Class:** `Landroid/os/SystemProperties;`
 
@@ -159,7 +159,7 @@ return v0
 
 Use a label that is unique within each method. Ensure `v0` is a valid local register in each method.
 
-### 2.7 Intercept Key-Pair Generation
+### 2.5 Intercept Key-Pair Generation
 
 **Class:** `Landroid/security/keystore2/AndroidKeyStoreKeyPairGeneratorSpi;`
 
@@ -182,7 +182,7 @@ return-object v1
 
 The example uses `v1`, matching the current patch script. Confirm that this local register is available in the target method; adjust the local-register count if required.
 
-### 2.7 Modify the Certificate Chain
+### 2.6 Modify the Certificate Chain
 
 **Class:** `Landroid/security/keystore2/AndroidKeyStoreSpi;`
 
