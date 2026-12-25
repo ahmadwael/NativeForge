@@ -4,7 +4,7 @@
 
 ## 1. Download and Setup
 
-1. Download `NativeForgePatcher.zip` from the [Releases page](https://github.com/ahmadwael/NativeForge/releases).
+1. Download `NativeForgePatcher.zip` from the [Releases page](https://github.com/ahmadwael/NativeForgeRom/releases).
 2. Open Termux and run the following commands:
 
 ```bash
@@ -70,7 +70,7 @@ Replace `path/to/yourUnpackedRomFolder/config` with the actual config directory 
 
 Copy all required files into `input_dir`.
 
-## 4. Run NativeForge
+## 4. Run NativeForgeRom
 
 After copying the required files, execute:
 
@@ -93,7 +93,7 @@ The script will ask you to:
 
 If you choose to patch `Settings.apk`, you may need to remove APK protection or apply a Core Patch before using the modified APK.
 
-If you choose not to patch `Settings.apk`, you can use the included **`Native-Manager.apk`** application to customize NativeForge settings. Root access is required.
+If you choose not to patch `Settings.apk`, you can use the included **`Native-Manager.apk`** application to customize NativeForgeRom settings. Root access is required.
 
 > Important: Follow the script's output and instructions throughout the patching process.
 
@@ -215,7 +215,7 @@ services.art.fsv_meta
 
 ## 6. Automatic Environment Setup
 
-NativeForge automatically checks for and installs the required tools through `setup_environment.sh` when they are missing.
+NativeForgeRom automatically checks for and installs the required tools through `setup_environment.sh` when they are missing.
 
 ### Required Tools
 
