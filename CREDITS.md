@@ -1,16 +1,16 @@
 # Credits & References
 
-NativeForge acknowledges the projects, tools, and people listed below. These references were consulted for research, implementation concepts, or supporting tooling. A credit does not, by itself, mean that source files from a project are included in NativeForge.
+NativeForgeRom acknowledges the projects, tools, and people listed below. These references were consulted for research, implementation concepts, or supporting tooling. A credit does not, by itself, mean that source files from a project are included in NativeForgeRom.
 
 ## Original project
 
-- **FrameworkForgePatcher — Jefino9488** ([repository](https://github.com/FrameworksForge/FrameworkForgePatcher)) — Original upstream project on which NativeForge is based. The upstream license requires attribution to [Jefino9488](https://github.com/Jefino9488/FrameworkForgePatcher).
+- **FrameworkForgePatcher — Jefino9488** ([repository](https://github.com/FrameworksForge/FrameworkForgePatcher)) — Original upstream project on which NativeForgeRom is based. The upstream license requires attribution to [Jefino9488](https://github.com/Jefino9488/FrameworkForgePatcher).
 
 ## Android integrity and framework references
 
 - **Play Integrity Fix [INJECT] — chiteroman, KOWX712** — PIF profile formats, build-property spoofing, and related implementation concepts.
 - **AlwaysStrong — Evokerr, JingMatrix, Enginex0, osm0sis, KOWX712** — Strong Integrity and keybox/attestation-related approaches.
-- **TrickyStoreOSS — beakthoven** ([repository](https://github.com/beakthoven/TrickyStoreOSS)) — Studied for KeyStore attestation behavior and execution approaches. NativeForge has its own implementation adapted to its architecture.
+- **TrickyStoreOSS — beakthoven** ([repository](https://github.com/beakthoven/TrickyStoreOSS)) — Studied for KeyStore attestation behavior and execution approaches. NativeForgeRom has its own implementation adapted to its architecture.
 - **resetprop-rs — Enginex0** ([repository](https://github.com/Enginex0/resetprop-rs)) — External tooling reference for Android system-property operations.
 - **Obito (XdPreference Inject Module)** — XML-based preference injection into Android Settings.
 - **Kaorios Toolbox — hzzmonetvn** ([repository](https://github.com/hzzmonetvn/Kaorios-Toolbox)) — Android framework hook points and patching techniques.
@@ -24,7 +24,7 @@ NativeForge acknowledges the projects, tools, and people listed below. These ref
 
 ## Tools developed by Ahmad Wael
 
-These tools were developed independently by Ahmad Wael before NativeForge and are used as supporting utilities. They are not exclusive to this project.
+These tools were developed independently by Ahmad Wael before NativeForgeRom and are used as supporting utilities. They are not exclusive to this project.
 
 - **WSMALI (WaelOS Smali Tool)** — Smali editing with method/file targeting, ordered patch pipelines, relative block matching, placeholder capture and reuse, register adjustment, and method-body replacement.
 - **WDexSearcher** — Searches APK, JAR, DEX, and decoded DEX directories for classes, methods, opcodes, strings, and related references; can extract matching classes.
@@ -41,4 +41,4 @@ These tools were developed independently by Ahmad Wael before NativeForge and ar
 
 ## Development assistance
 
-- **ChatGPT — OpenAI** — AI-assisted research, technical discussion, debugging, and development support. It is not a runtime dependency of NativeForge.
+- **ChatGPT — OpenAI** — AI-assisted research, technical discussion, debugging, and development support. It is not a runtime dependency of NativeForgeRom.
