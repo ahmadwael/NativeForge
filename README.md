@@ -1,11 +1,11 @@
-# NativeForge
+# NativeForgeRom
 
 **Advanced Android Framework Modification & Patching Toolkit**
 
 Developed by **[Ahmad Wael](https://github.com/ahmadwael)**  
-Repository: [ahmadwael/NativeForge](https://github.com/ahmadwael/NativeForge)
+Repository: [ahmadwael/NativeForgeRom](https://github.com/ahmadwael/NativeForgeRom)
 
-NativeForge is an Android framework modification and patching toolkit. It is an independently maintained derivative project based on **FrameworkForgePatcher**, originally created by **[Jefino9488](https://github.com/Jefino9488)**.
+NativeForgeRom is an Android framework modification and patching toolkit. It is an independently maintained derivative project based on **FrameworkForgePatcher**, originally created by **[Jefino9488](https://github.com/Jefino9488)**.
 
 Original project: [FrameworkForgePatcher](https://github.com/FrameworksForge/FrameworkForgePatcher)  
 Upstream license attribution link: [Jefino9488/FrameworkForgePatcher](https://github.com/Jefino9488/FrameworkForgePatcher)
@@ -17,7 +17,7 @@ Upstream license attribution link: [Jefino9488/FrameworkForgePatcher](https://gi
 
 ## Scope
 
-NativeForge provides:
+NativeForgeRom provides:
 
 - Native spoofing and Play Integrity-related framework modifications.
 - `FLAG_SECURE`-related framework modifications.
@@ -25,47 +25,47 @@ NativeForge provides:
 
 ## Status
 
-NativeForge is primarily designed for **Xiaomi HyperOS**. It has been tested on:
+NativeForgeRom is primarily designed for **Xiaomi HyperOS**. It has been tested on:
 
 - **HyperOS 4 — Android 17**
 - **HyperOS 3 — Android 16**
 
-NativeForge may work on other Android systems, but they have not been tested. If you choose to try it on an untested system, do so at your own risk.
+NativeForgeRom may work on other Android systems, but they have not been tested. If you choose to try it on an untested system, do so at your own risk.
 
-**For users who want to use NativeForge on systems other than HyperOS:**
+**For users who want to use NativeForgeRom on systems other than HyperOS:**
 
 - Do not patch the system's `Settings.apk`.
-- Instead, use the **`Native-Manager.apk`** application included in the project files under [Releases](https://github.com/ahmadwael/NativeForge/releases).
+- Instead, use the **`Native-Manager.apk`** application included in the project files under [Releases](https://github.com/ahmadwael/NativeForgeRom/releases).
 - Native Manager requires **root access** to work.
-- Use Native Manager to configure and customize NativeForge settings.
+- Use Native Manager to configure and customize NativeForgeRom settings.
 
 ## License
 
-NativeForge retains the original **FrameworkForgePatcher Non-Commercial Attribution License** unchanged. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
+NativeForgeRom retains the original **FrameworkForgePatcher Non-Commercial Attribution License** unchanged. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
 
 Use, modification, and redistribution must comply with the original license, including its non-commercial, attribution, notice-preservation, and modification-documentation requirements. No commercial use or relicensing is granted here.
 
-## Reusing NativeForge
+## Reusing NativeForgeRom
 
-When reusing, forking, adapting, or redistributing NativeForge:
+When reusing, forking, adapting, or redistributing NativeForgeRom:
 
 - Keep the original [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
 - Document your modifications.
 - Follow all conditions of the upstream license.
 - Preserve clear credit to both projects. The following attribution is recommended:
 
-> NativeForge — developed by **Ahmad Wael**: https://github.com/ahmadwael/NativeForge  
+> NativeForgeRom — developed by **Ahmad Wael**: https://github.com/ahmadwael/NativeForgeRom  
 > Based on FrameworkForgePatcher — created by **Jefino9488**: https://github.com/FrameworksForge/FrameworkForgePatcher  
 > Upstream license attribution: https://github.com/Jefino9488/FrameworkForgePatcher
 
-The NativeForge credit is an additional attribution request; it does not amend or replace the original upstream license.
+The NativeForgeRom credit is an additional attribution request; it does not amend or replace the original upstream license.
 
 ## Credits
 
-- [**FrameworkForgePatcher — Jefino9488**](https://github.com/FrameworksForge/FrameworkForgePatcher) — Original upstream project and base for NativeForge.
+- [**FrameworkForgePatcher — Jefino9488**](https://github.com/FrameworksForge/FrameworkForgePatcher) — Original upstream project and base for NativeForgeRom.
 - [**Play Integrity Fix [INJECT]**](https://github.com/jyotidwi/PlayIntegrityFix) — chiteroman, KOWX712 — PIF profile formats and spoofing concepts.
 - [**AlwaysStrong**](https://gitlab.com/Evokerr/AlwaysStrong) — Evokerr, JingMatrix, Enginex0, osm0sis, KOWX712 — Strong Integrity and keybox/attestation approaches.
-- [**TrickyStoreOSS — beakthoven**](https://github.com/beakthoven/TrickyStoreOSS) — KeyStore attestation behavior and implementation concepts; NativeForge has an independent implementation.
+- [**TrickyStoreOSS — beakthoven**](https://github.com/beakthoven/TrickyStoreOSS) — KeyStore attestation behavior and implementation concepts; NativeForgeRom has an independent implementation.
 - [**resetprop-rs — Enginex0**](https://github.com/Enginex0/resetprop-rs) — Reference tooling for Android system-property operations.
 - **Obito (XdPreference Inject Module)** — XML preference injection into Android Settings.
 - [**Kaorios Toolbox — hzzmonetvn**](https://github.com/hzzmonetvn/Kaorios-Toolbox) — Android framework hook points and patching techniques.
