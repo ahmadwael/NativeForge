@@ -1,11 +1,11 @@
 # Changelog
 
-All notable NativeForge changes will be documented in this file.
+All notable NativeForgeRom changes will be documented in this file.
 
-NativeForge is ready and will be released soon.
+NativeForgeRom is ready and will be released soon.
 
 ### Features
-- NativeForge spoofing and integrity control interface in Android Settings.
+- NativeForgeRom spoofing and integrity control interface in Android Settings.
 - Global spoofing master switch.
 - Option to disable the secure-window flag, allowing screenshots and screen recording in apps that otherwise block them.
 - Per-target PIF controls for Google Play Services, Google Play Store, and Google Photos.
@@ -31,4 +31,4 @@ NativeForge is ready and will be released soon.
 ### Notes
 - The 23-minute cache applies to the Canary Miner endpoint configuration and device lists. It does not describe a 23-minute cache for downloaded PIF profile contents or KeyboxHub responses.
 - Remote configuration is hosted in `config/remote-config.json`. The current configuration provides the KeyboxHub verification API endpoint and the Canary Miner contents API base URL.
-- This changelog records the current feature set represented by the NativeForge Settings sources and the latest supplied Smali archive. Compatibility and runtime behavior may vary by Android version and ROM implementation.
+- This changelog records the current feature set represented by the NativeForgeRom Settings sources and the latest supplied Smali archive. Compatibility and runtime behavior may vary by Android version and ROM implementation.
