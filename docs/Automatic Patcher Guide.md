@@ -70,7 +70,7 @@ Replace `path/to/yourUnpackedRomFolder/config` with the actual config directory 
 
 Copy all required files into `input_dir`.
 
-## 4. Run NativeForgeRom
+## 4. Run NativeForgeRom Patcher
 
 After copying the required files, execute:
 
@@ -215,7 +215,7 @@ services.art.fsv_meta
 
 ## 6. Automatic Environment Setup
 
-NativeForgeRom automatically checks for and installs the required tools through `setup_environment.sh` when they are missing.
+NativeForgeRom Patcher automatically checks for and installs the required tools through `setup_environment.sh` when they are missing.
 
 ### Required Tools
 
