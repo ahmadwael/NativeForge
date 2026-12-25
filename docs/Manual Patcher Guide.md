@@ -561,6 +561,20 @@ No other SELinux policy or file-metadata changes are required for this integrati
 
 The Settings integration requires modifying the existing Settings resources and importing the NativeForge Settings DEX.
 
+> **Warning:** Using patched `Settings.apk` requires to use Apk protection remove or Disable Signature Verification (core patch) You can use DNA Mod By WaelOS to use one of them or use Root Module from [Amogus Discussion](https://t.me/bootloop_discussion)
+
+    Apk Protection Remove:
+    ✓ Minimal changes, safer and more stable
+    ✓ Allows using modified apps when placed in Rom
+    ✗ Cannot install modified apps directly
+    ✗ Does NOT disable APK signature verification completely
+    
+    Disable Signature Verification (Core Patch):
+    ✓ Allows directly installing modified APKs
+    ✓ Fully disables APK signature verification
+    ✓ Equivalent to Core Patch from LSPosed
+    ✓ Useful for getting MIUI Launcher running on POCO devices and for installing modified apps directly
+
 ### 7.1 Modify `other_personal_settings.xml`
 
 Open:
