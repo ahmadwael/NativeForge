@@ -75,7 +75,7 @@ Importing the DEX first ensures that the NativeForge hook class is included in t
 
 **Class:** `Landroid/app/ActivityThread;`
 
-**Method:**
+- **Method:**
 `handleBindApplication(Landroid/app/ActivityThread$AppBindData;)V`
 
 Find the instruction that assigns the bound application data to `mBoundApplication`, for example:
@@ -98,7 +98,7 @@ Use the source register from the matched `iput-object` instruction for `REGVP`. 
 
 **Class:** `Landroid/app/ApplicationPackageManager;`
 
-**Method:**
+- **Method:**
 `hasSystemFeature(Ljava/lang/String;I)Z`
 
 Insert this block at the beginning of the method, after its `.locals` or `.registers` declaration and parameter annotations:
@@ -127,7 +127,7 @@ Ensure that `v0` is a valid local register. If necessary, increase the method's 
 
 Insert each block at the beginning of its corresponding method, after the method's register declaration and any parameter or method annotations.
 
-**Method:** `get(Ljava/lang/String;)Ljava/lang/String;`
+- **Method:** `get(Ljava/lang/String;)Ljava/lang/String;`
 
 ```smali
 invoke-static {p0}, Landroid/security/NativeForge/NativeForgeHook;->onGetProperty(Ljava/lang/String;)Ljava/lang/String;
@@ -141,7 +141,7 @@ return-object v0
 :cond_nativeforge_skip
 ```
 
-**Method:** `get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;`
+- **Method:** `get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;`
 
 ```smali
 invoke-static {p0, p1}, Landroid/security/NativeForge/NativeForgeHook;->onGetProperty(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -155,7 +155,7 @@ return-object v0
 :cond_nativeforge_skip
 ```
 
-**Method:** `getBoolean(Ljava/lang/String;Z)Z`
+- **Method:** `getBoolean(Ljava/lang/String;Z)Z`
 
 ```smali
 invoke-static {p0, p1}, Landroid/security/NativeForge/NativeForgeHook;->onGetBooleanProperty(Ljava/lang/String;Z)Ljava/lang/Boolean;
@@ -173,7 +173,7 @@ return v0
 :cond_nativeforge_skip
 ```
 
-**Method:** `getInt(Ljava/lang/String;I)I`
+- **Method:** `getInt(Ljava/lang/String;I)I`
 
 ```smali
 invoke-static {p0, p1}, Landroid/security/NativeForge/NativeForgeHook;->onGetIntProperty(Ljava/lang/String;I)Ljava/lang/Integer;
@@ -197,7 +197,7 @@ Use a label that is unique within each method. Ensure `v0` is a valid local regi
 
 **Class:** `Landroid/security/keystore2/AndroidKeyStoreKeyPairGeneratorSpi;`
 
-**Method:**
+- **Method:**
 `generateKeyPair()Ljava/security/KeyPair;`
 
 Insert the following block at the beginning of the method, after its register declaration:
@@ -220,7 +220,7 @@ The example uses `v1`, matching the current patch script. Confirm that this loca
 
 **Class:** `Landroid/security/keystore2/AndroidKeyStoreSpi;`
 
-**Method:**
+- **Method:**
 `engineGetCertificateChain(Ljava/lang/String;)[Ljava/security/cert/Certificate;`
 
 Find the method's final certificate-array assignment and return sequence. In the current layout it resembles:
@@ -245,7 +245,7 @@ move-result-object REGVP
 
 In the matched `aput-object` and `return-object` sequence, identify the register holding the certificate array. Use that same register for `REGVP` in both the inserted `invoke-static` and `move-result-object`. Keep the existing return instruction unchanged. See [Register Selection](#2-register-selection) for the placeholder-mapping rules.
 
-**Method:**
+- **Method:**
 `engineGetCertificate(Ljava/lang/String;)Ljava/security/cert/Certificate;`
 
 Insert the following block at the beginning of the method, after its register declaration:
@@ -328,7 +328,7 @@ Do not add fields that do not already exist in the target Android build. Verify 
 
 **Class:** `Lcom/android/server/pm/ComputerEngine;`
 
-**Method:**
+- **Method:**
 `shouldFilterApplication(Lcom/android/server/pm/pkg/PackageStateInternal;ILandroid/content/ComponentName;IIZZ)Z`
 
 Find the existing caller check. It has this general structure:
@@ -377,7 +377,7 @@ Apply this subsection only if you want the **Disable Secure Flag (Remove screens
 
 **Class:** `Lcom/android/server/devicepolicy/DevicePolicyCacheImpl;`
 
-**Method:** `isScreenCaptureAllowed(I)Z`
+- **Method:** `isScreenCaptureAllowed(I)Z`
 
 Insert at the beginning of the method: increase `.registers` by 1
 
@@ -397,7 +397,7 @@ return v0
 
 **Class:** `Lcom/android/server/wm/WindowManagerService;`
 
-**Method:** the `captureDisplay` method containing the call to:
+- **Method:** the `captureDisplay` method containing the call to:
 
 ```smali
 invoke-interface {REGVP, REGVP#2, REGVP#3}, Lcom/android/server/wm/WindowManagerServiceStub;->notAllowCaptureDisplay(Lcom/android/server/wm/RootWindowContainer;I)Z
@@ -461,7 +461,7 @@ Use the registers from your own `captureDisplay` method. In particular, do not a
 
 **Class:** `Lcom/android/server/wm/WindowState;`
 
-**Method:** `isSecureLocked()Z`
+- **Method:** `isSecureLocked()Z`
 
 Insert at the beginning of the method: increase `.registers` by 1
 
@@ -479,7 +479,7 @@ return v0
 :cond_nativeforge_skip
 ```
 
-**Method:** `setSecureLocked`
+- **Method:** `setSecureLocked`
 
 Insert at the beginning of the method: increase `.registers` by 1
 
