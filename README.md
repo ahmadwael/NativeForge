@@ -12,6 +12,22 @@ NativeForgeRom is an independently maintained derivative project based on **Fram
 Original project: [FrameworkForgePatcher](https://github.com/FrameworksForge/FrameworkForgePatcher)  
 Upstream license attribution: [Jefino9488/FrameworkForgePatcher](https://github.com/Jefino9488/FrameworkForgePatcher)
 
+## Status & Compatibility
+
+NativeForgeRom is primarily designed for **Xiaomi HyperOS**. It has been tested on:
+
+- **HyperOS 4 — Android 17**
+- **HyperOS 3 — Android 16**
+
+NativeForgeRom may work on other Android systems, but they have not been tested. If you choose to try it on an untested system, do so at your own risk.
+
+**For users who want to use NativeForgeRom on systems other than HyperOS:**
+
+- Do not patch the system's `Settings.apk`.
+- Instead, use the **`Native-Manager.apk`** application included in the project files under [Releases](https://github.com/ahmadwael/NativeForgeRom/releases).
+- Native Manager requires **root access** to work.
+- Use Native Manager to configure and customize NativeForgeRom settings.
+
 ## Features
 
 - **Native Spoofing:** Customize supported device identity, build information, and system properties.
@@ -31,22 +47,6 @@ NativeForgeRom supports two deployment approaches:
 - **Root Module:** Package the generated components for installation through a supported root-module environment.
 
 Settings integration is optional. When the system Settings application is not patched, **Native Manager** can be used instead and requires root access.
-
-## Status & Compatibility
-
-NativeForgeRom is primarily designed for **Xiaomi HyperOS**. It has been tested on:
-
-- **HyperOS 4 — Android 17**
-- **HyperOS 3 — Android 16**
-
-NativeForgeRom may work on other Android systems, but they have not been tested. If you choose to try it on an untested system, do so at your own risk.
-
-**For users who want to use NativeForgeRom on systems other than HyperOS:**
-
-- Do not patch the system's `Settings.apk`.
-- Instead, use the **`Native-Manager.apk`** application included in the project files under [Releases](https://github.com/ahmadwael/NativeForgeRom/releases).
-- Native Manager requires **root access** to work.
-- Use Native Manager to configure and customize NativeForgeRom settings.
 
 ## Documentation
 
