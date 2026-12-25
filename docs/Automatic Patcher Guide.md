@@ -4,7 +4,7 @@
 
 ## 1. Download and Setup
 
-1. Download `NativeForgePatcher.zip` from the [Releases page](https://github.com/ahmadwael/NativeForgeRom/releases).
+1. Download `NativeForgePatcher.zip` from the [Releases page](https://github.com/ahmadwael/NativeForge/releases).
 2. Open Termux and run the following commands:
 
 ```bash
@@ -29,7 +29,7 @@ The required files depend on the installation method you intend to use. See the 
 
 ## 3. Required Input Files
 
-**` USING THE INSIDE ROM METHOD IS ALWAYS RECOMMENDED FOR BETTER RESULTS. ROOT MODE WORKS TOO, OF COURSE, BUT THE INSIDE ROM METHOD OFFERS BETTER COMPATIBILITY AND IS LESS LIKELY TO BE DETECTED.`**
+**` USING THE INSIDE ROM METHOD IS ALWAYS RECOMMENDED FOR BETTER RESULTS. ROOT MODE WORKS TOO, OF COURSE, BUT THE INSIDE ROM METHOD OFFERS BETTER COMPATIBILITY AND IS LESS LIKELY TO BE DETECTED. `**
 
 ### A. Root Module
 
@@ -70,7 +70,7 @@ Replace `path/to/yourUnpackedRomFolder/config` with the actual config directory 
 
 Copy all required files into `input_dir`.
 
-## 4. Run NativeForgeRom Patcher
+## 4. Run NativeForge
 
 After copying the required files, execute:
 
@@ -91,9 +91,21 @@ The script will ask you to:
 
 ### Settings.apk Options
 
-If you choose to patch `Settings.apk`, you may need to remove APK protection or apply a Core Patch before using the modified APK.
+> **Warning:** Using patched `Settings.apk` requires to use Apk protection remove or Disable Signature Verification (core patch) You can use DNA Mod By WaelOS to use one of them or use Root Module from [Amogus Discussion](https://t.me/bootloop_discussion)
 
-If you choose not to patch `Settings.apk`, you can use the included **`Native-Manager.apk`** application to customize NativeForgeRom settings. Root access is required.
+    Apk Protection Remove:
+    ✓ Minimal changes, safer and more stable
+    ✓ Allows using modified apps when placed in Rom
+    ✗ Cannot install modified apps directly
+    ✗ Does NOT disable APK signature verification completely
+    
+    Disable Signature Verification (Core Patch):
+    ✓ Allows directly installing modified APKs
+    ✓ Fully disables APK signature verification
+    ✓ Equivalent to Core Patch from LSPosed
+    ✓ Useful for getting MIUI Launcher running on POCO devices and for installing modified apps directly
+
+If you choose not to patch `Settings.apk`, you can use the included **`Native-Manager.apk`** application to customize NativeForge settings. Root access is required.
 
 > Important: Follow the script's output and instructions throughout the patching process.
 
@@ -215,7 +227,7 @@ services.art.fsv_meta
 
 ## 6. Automatic Environment Setup
 
-NativeForgeRom Patcher automatically checks for and installs the required tools through `setup_environment.sh` when they are missing.
+NativeForge automatically checks for and installs the required tools through `setup_environment.sh` when they are missing.
 
 ### Required Tools
 
