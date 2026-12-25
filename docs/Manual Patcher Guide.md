@@ -73,7 +73,7 @@ Importing the DEX first ensures that the NativeForge hook class is included in t
 
 ### 3.2 Initialize NativeForge
 
-**Class:** `Landroid/app/ActivityThread;`
+- **Class:** `Landroid/app/ActivityThread;`
 
 - **Method:**
 `handleBindApplication(Landroid/app/ActivityThread$AppBindData;)V`
@@ -96,7 +96,7 @@ Use the source register from the matched `iput-object` instruction for `REGVP`. 
 
 ### 3.3 Intercept System Feature Checks
 
-**Class:** `Landroid/app/ApplicationPackageManager;`
+- **Class:** `Landroid/app/ApplicationPackageManager;`
 
 - **Method:**
 `hasSystemFeature(Ljava/lang/String;I)Z`
@@ -123,7 +123,7 @@ Ensure that `v0` is a valid local register. If necessary, increase the method's 
 
 ### 3.4 Intercept System Properties
 
-**Class:** `Landroid/os/SystemProperties;`
+- **Class:** `Landroid/os/SystemProperties;`
 
 Insert each block at the beginning of its corresponding method, after the method's register declaration and any parameter or method annotations.
 
@@ -195,7 +195,7 @@ Use a label that is unique within each method. Ensure `v0` is a valid local regi
 
 ### 3.5 Intercept Key-Pair Generation
 
-**Class:** `Landroid/security/keystore2/AndroidKeyStoreKeyPairGeneratorSpi;`
+- **Class:** `Landroid/security/keystore2/AndroidKeyStoreKeyPairGeneratorSpi;`
 
 - **Method:**
 `generateKeyPair()Ljava/security/KeyPair;`
@@ -218,7 +218,7 @@ The example uses `v1`, matching the current patch script. Confirm that this loca
 
 ### 3.6 Modify the Certificate Chain
 
-**Class:** `Landroid/security/keystore2/AndroidKeyStoreSpi;`
+- **Class:** `Landroid/security/keystore2/AndroidKeyStoreSpi;`
 
 - **Method:**
 `engineGetCertificateChain(Ljava/lang/String;)[Ljava/security/cert/Certificate;`
@@ -274,7 +274,7 @@ return-object v0
 
 The current patch script performs these field changes only when the selected Android version is **17+**.
 
-**Class:** `Landroid/os/Build;`
+- **Class:** `Landroid/os/Build;`
 
 For each field below, remove the `final` modifier and use the mutable declaration shown. Preserve the existing visibility annotations and other modifiers.
 
@@ -309,7 +309,7 @@ For each one, remove `final` while preserving its `blacklist` annotation and `Lj
 
 Replace `FIELD_NAME` with the exact field name.
 
-**Class:** `Landroid/os/Build$VERSION;`
+- **Class:** `Landroid/os/Build$VERSION;`
 
 For Android 17+, remove `final` from these fields:
 
@@ -326,7 +326,7 @@ Do not add fields that do not already exist in the target Android build. Verify 
 
 ### 4.1 Add App-Hiding Hook
 
-**Class:** `Lcom/android/server/pm/ComputerEngine;`
+- **Class:** `Lcom/android/server/pm/ComputerEngine;`
 
 - **Method:**
 `shouldFilterApplication(Lcom/android/server/pm/pkg/PackageStateInternal;ILandroid/content/ComponentName;IIZZ)Z`
@@ -375,7 +375,7 @@ Read the register list in the matched `isCallerSameApp` instruction and map each
 
 Apply this subsection only if you want the **Disable Secure Flag (Remove screenshots restriction)** feature.
 
-**Class:** `Lcom/android/server/devicepolicy/DevicePolicyCacheImpl;`
+- **Class:** `Lcom/android/server/devicepolicy/DevicePolicyCacheImpl;`
 
 - **Method:** `isScreenCaptureAllowed(I)Z`
 
@@ -395,7 +395,7 @@ return v0
 :cond_nativeforge_skip
 ```
 
-**Class:** `Lcom/android/server/wm/WindowManagerService;`
+- **Class:** `Lcom/android/server/wm/WindowManagerService;`
 
 - **Method:** the `captureDisplay` method containing the call to:
 
@@ -459,7 +459,7 @@ const/4 v3, 0x0
 
 Use the registers from your own `captureDisplay` method. In particular, do not assume that the original result register is always `v5`. Also verify that the temporary register used for the feature check can safely be overwritten at this point in the method.
 
-**Class:** `Lcom/android/server/wm/WindowState;`
+- **Class:** `Lcom/android/server/wm/WindowState;`
 
 - **Method:** `isSecureLocked()Z`
 
