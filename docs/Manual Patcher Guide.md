@@ -221,6 +221,31 @@ move-result-object v3
 
 Keep the existing return instruction after the inserted block.
 
+**Method:**
+`engineGetCertificate(Ljava/lang/String;)Ljava/security/cert/Certificate;`
+
+Insert the following block at the beginning of the method, after its register declaration:
+
+```smali
+invoke-virtual/range {p0 .. p1}, Landroid/security/keystore2/AndroidKeyStoreSpi;->engineGetCertificateChain(Ljava/lang/String;)[Ljava/security/cert/Certificate;
+
+move-result-object v0
+
+if-eqz v0, :cond_nativeforge_skip
+
+array-length v1, v0
+
+if-eqz v1, :cond_nativeforge_skip
+
+const/4 v1, 0x0
+
+aget-object v0, v0, v1
+
+return-object v0
+
+:cond_nativeforge_skip
+```
+
 ### 3.7 Make Build Fields Mutable (Android 17+)
 
 The current patch script performs these field changes only when the selected Android version is **17+**.
