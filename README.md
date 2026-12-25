@@ -21,7 +21,7 @@ NativeForgeRom is primarily designed for **Xiaomi HyperOS**. It has been tested 
 
 NativeForgeRom may work on other Android systems, but they have not been tested. If you choose to try it on an untested system, do so at your own risk.
 
-**For users who want to use NativeForgeRom on systems other than HyperOS:**
+**For users who want to test NativeForgeRom on systems other than HyperOS:**
 
 - Do not patch the system's `Settings.apk`.
 - Instead, use the **`Native-Manager.apk`** application included in the project files under [Releases](https://github.com/ahmadwael/NativeForgeRom/releases).
