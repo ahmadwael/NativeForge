@@ -2,7 +2,7 @@
 
 **Tested on HyperOS 4 / Android 17 and HyperOS 3 / Android 16**
 
-This guide describes the manual framework-patching steps represented by the current NativeForgeRom patch script. It is intended for users who want to apply the framework and services hooks themselves instead of running the automatic patcher.
+This guide describes the manual framework-patching steps represented by the current NativeForge patch script. It is intended for users who want to apply the framework and services hooks themselves instead of running the automatic patcher.
 
 > **Recommendation:** It is recommended to use the **[Automatic Patcher Guide](Automatic%20Patcher%20Guide.md)** and the automatic patcher whenever possible. The automatic method is easier and handles the patching steps for you. Use this manual guide if you prefer to apply the changes yourself or need to customize the process.
 
@@ -16,7 +16,7 @@ Before starting:
 - Make backup copies of every original file before changing it.
 - Decompile or extract the Smali classes from `framework.jar` and `services.jar`.
 - Have a Smali assembler and DEX/JAR editing tool available.
-- Obtain the matching NativeForgeRom DEX and native files from the same project release.
+- Obtain the matching NativeForge DEX and native files from the same project release.
 
 The hook calls in this guide target:
 
@@ -24,34 +24,54 @@ The hook calls in this guide target:
 Landroid/security/NativeForge/NativeForgeHook;
 ```
 
-Make sure the injected NativeForgeRom DEX contains this exact class and the methods referenced below. Class names and package paths are case-sensitive.
+Make sure the injected NativeForge DEX contains this exact class and the methods referenced below. Class names and package paths are case-sensitive.
 
 ## 2. Register Selection
 
-Some hooks must reuse registers that already exist in the target Smali method. Register names can differ between ROM or Android versions, so do not copy register numbers from an example without checking your own method.
+Register names and assignments can differ between ROM or Android versions. Whenever a search pattern or insertion block contains placeholders such as `REGVP`, `REGVP#2`, or `REGVP#3`, resolve them using the registers in the matching instruction from your own target method. Never copy the example register names blindly.
 
-Find the value required by the hook in the nearby original instructions, then use the register that currently holds that value. For example, if the original instruction stores its result in `v5`:
+### Placeholder mapping
+
+The placeholders refer to the register positions in the original instruction shown in the search pattern:
+
+- `REGVP` = the first register in the instruction's register list.
+- `REGVP#2` = the second register.
+- `REGVP#3` = the third register.
+- `REGVP#4` = the fourth register.
+- Continue the same numbering for any additional registers.
+
+For example, if the search instruction in your ROM is:
 
 ```smali
-move-result v5
+invoke-virtual {p0, v3, v2}, Lcom/android/server/pm/ComputerEngine;->isCallerSameApp(Ljava/lang/String;I)Z
 ```
 
-and the hook must replace that result, write the replacement into `v5` as well. The hook's temporary result must use a different available register.
+then the mapping is:
 
-The two hooks below show how to identify the required registers in the original instructions. Other hooks in this guide use fixed method parameters or local registers and do not require this register-tracing explanation.
+| Placeholder | Register in your method |
+|---|---|
+| `REGVP` | `p0` |
+| `REGVP#2` | `v3` |
+| `REGVP#3` | `v2` |
+
+Replace every occurrence of each placeholder in the corresponding insertion block with its mapped register. For example, every `REGVP#2` becomes `v3`, and every `REGVP#3` becomes `v2`. Do not leave placeholder names in the final Smali code.
+
+The mapping is based on the register-list order of the exact instruction matched in your method; it is not a universal mapping. Recalculate it for every target method and every ROM. Keep ordinary registers and parameter references such as `v5`, `p1`, or `p5` unchanged unless the patch instructions specifically require a change. Register names are case-sensitive (`v3`, not `V3`).
+
+Some hooks do not use placeholders. For those hooks, follow the local instructions and ensure that any temporary register is valid and safe to overwrite. When a hook replaces an existing result, use the same register that holds that original result.
 
 
 ## 3. Patch framework.jar
 
 Apply the following changes to the indicated classes and methods.
 
-### 3.1 Import the NativeForgeRom DEX
+### 3.1 Import the NativeForge DEX
 
-Before making any framework Smali changes, import the NativeForgeRom DEX file named `classesNative.dex` into `framework.jar`.
+Before making any framework Smali changes, import the NativeForge DEX file named `classesNative.dex` into `framework.jar`.
 
-Importing the DEX first ensures that the NativeForgeRom hook class is included in the framework JAR while you apply the Smali calls that reference it.
+Importing the DEX first ensures that the NativeForge hook class is included in the framework JAR while you apply the Smali calls that reference it.
 
-### 3.2 Initialize NativeForgeRom
+### 3.2 Initialize NativeForge
 
 **Class:** `Landroid/app/ActivityThread;`
 
@@ -61,16 +81,18 @@ Importing the DEX first ensures that the NativeForgeRom hook class is included i
 Find the instruction that assigns the bound application data to `mBoundApplication`, for example:
 
 ```smali
-iput-object v9, v1, Landroid/app/ActivityThread;->mBoundApplication:Landroid/app/ActivityThread$AppBindData;
+iput-object REGVP, v1, Landroid/app/ActivityThread;->mBoundApplication:Landroid/app/ActivityThread$AppBindData;
 ```
 
 Insert the initialization call immediately after it:
 
 ```smali
-invoke-static {v9}, Landroid/security/NativeForge/NativeForgeHook;->init(Ljava/lang/Object;)V
+invoke-static {REGVP}, Landroid/security/NativeForge/NativeForgeHook;->init(Ljava/lang/Object;)V
 ```
 
-Use the actual source register from the `iput-object` instruction in your framework version. In the example above, that register is `v9`.
+#### How to select the registers
+
+Use the source register from the matched `iput-object` instruction for `REGVP`. Replace `REGVP` in the inserted `invoke-static` with that exact register. See [Register Selection](#2-register-selection) for the placeholder-mapping rules.
 
 ### 3.3 Intercept System Feature Checks
 
@@ -206,20 +228,22 @@ Find the method's final certificate-array assignment and return sequence. In the
 ```smali
 const/4 v4, 0x0
 
-aput-object v2, v3, v4
+aput-object v2, REGVP, v4
 
-return-object v3
+return-object REGVP
 ```
 
 Insert the hook between `aput-object` and `return-object`:
 
 ```smali
-invoke-static {p0, p1, v3}, Landroid/security/NativeForge/NativeForgeHook;->buildCertificateChainWhenRequired(Ljava/lang/Object;Ljava/lang/String;[Ljava/security/cert/Certificate;)[Ljava/security/cert/Certificate;
+invoke-static {p0, p1, REGVP}, Landroid/security/NativeForge/NativeForgeHook;->buildCertificateChainWhenRequired(Ljava/lang/Object;Ljava/lang/String;[Ljava/security/cert/Certificate;)[Ljava/security/cert/Certificate;
 
-move-result-object v3
+move-result-object REGVP
 ```
 
-Keep the existing return instruction after the inserted block.
+#### How to select the registers
+
+In the matched `aput-object` and `return-object` sequence, identify the register holding the certificate array. Use that same register for `REGVP` in both the inserted `invoke-static` and `move-result-object`. Keep the existing return instruction unchanged. See [Register Selection](#2-register-selection) for the placeholder-mapping rules.
 
 **Method:**
 `engineGetCertificate(Ljava/lang/String;)Ljava/security/cert/Certificate;`
@@ -310,13 +334,13 @@ Do not add fields that do not already exist in the target Android build. Verify 
 Find the existing caller check. It has this general structure:
 
 ```smali
-invoke-virtual {p0, v3, v2}, Lcom/android/server/pm/ComputerEngine;->isCallerSameApp(Ljava/lang/String;I)Z
+invoke-virtual {REGVP, REGVP#2, REGVP#3}, Lcom/android/server/pm/ComputerEngine;->isCallerSameApp(Ljava/lang/String;I)Z
 
-move-result v3
+move-result REGVP#2
 
-if-eqz v3, :cond_xxx
+if-eqz REGVP#2, :cond_xxx
 
-return v1
+return REGVP#4
 
 :cond_xxx
 ```
@@ -324,50 +348,28 @@ return v1
 The condition label may have a different name in your build. Insert the following block immediately after the target label:
 
 ```smali
-invoke-interface {p1}, Lcom/android/server/pm/pkg/PackageStateInternal;->getPackageName()Ljava/lang/String;
+move/from16 v5, p5
 
-move-result-object v3
+invoke-interface/range {p1 .. p1}, Lcom/android/server/pm/pkg/PackageStateInternal;->getPackageName()Ljava/lang/String;
 
-invoke-static {v2, v3, p5}, Landroid/security/NativeForge/NativeForgeHook;->shouldHideApp(ILjava/lang/String;I)Z
+move-result-object REGVP#2
 
-move-result v4
+invoke-static {REGVP#3, REGVP#2, v5}, Landroid/security/NativeForge/NativeForgeHook;->shouldHideApp(ILjava/lang/String;I)Z
 
-if-eqz v4, :cond_nativeforge_skip
+move-result REGVP#2
 
-const/4 v4, 0x1
+if-eqz REGVP#2, :cond_nativeforge_skip
 
-return v4
+const/4 REGVP#2, 0x1
+
+return REGVP#2
 
 :cond_nativeforge_skip
 ```
 
 #### How to select the registers
 
-The first argument of `shouldHideApp(ILjava/lang/String;I)Z` must be the caller UID. In the original `isCallerSameApp` call, the UID is the integer argument passed after the package-name string.
-
-For example:
-
-```smali
-invoke-virtual {p0, v3, v2}, Lcom/android/server/pm/ComputerEngine;->isCallerSameApp(Ljava/lang/String;I)Z
-move-result v3
-if-eqz v3, :cond_xxx
-return v1
-:cond_xxx
-```
-
-Here, `v2` is the caller UID because it is the integer argument to `isCallerSameApp`. Therefore, the first argument of the NativeForgeRom hook must use `v2`:
-
-```smali
-invoke-static {v2, v3, p5}, Landroid/security/NativeForge/NativeForgeHook;->shouldHideApp(ILjava/lang/String;I)Z
-```
-
-The other two arguments are prepared by the inserted code: `p1` is used to obtain the target package name, which is stored in `v3`, and `p5`.
-
-If your ROM uses different register names in the `isCallerSameApp` call, identify the register carrying the integer caller UID and use that register as the hook's first argument. Do not assume it will always be `v2`.
-
-
-
-Check the target method's register layout before inserting the block. If the required local registers are not available, increase the local-register count and ensure that no live values are overwritten. Keep the existing method flow after the skip label.
+Read the register list in the matched `isCallerSameApp` instruction and map each placeholder by its position. Apply that mapping consistently to every occurrence in the inserted block. For example, if the matched instruction uses `{p0, v3, v2}`, then `REGVP` = `p0`, `REGVP#2` = `v3`, and `REGVP#3` = `v2`. The mapping rules and a full example are documented in [Register Selection](#2-register-selection).
 
 ### 4.2 Optional: Disable Secure Flag Hooks
 
@@ -398,9 +400,9 @@ return v0
 **Method:** the `captureDisplay` method containing the call to:
 
 ```smali
-invoke-interface {...}, Lcom/android/server/wm/WindowManagerServiceStub;->notAllowCaptureDisplay(Lcom/android/server/wm/RootWindowContainer;I)Z
+invoke-interface {REGVP, REGVP#2, REGVP#3}, Lcom/android/server/wm/WindowManagerServiceStub;->notAllowCaptureDisplay(Lcom/android/server/wm/RootWindowContainer;I)Z
 
-move-result ...
+  move-result REGVP
 ```
 
 Immediately after that `move-result` instruction, insert the following logic. Replace the register placeholders with the correct registers for your method:
@@ -408,18 +410,18 @@ Immediately after that `move-result` instruction, insert the following logic. Re
 ```smali
 invoke-static {}, Landroid/security/NativeForge/NativeForgeHook;->isDisableSecureWindowEnabled()Z
 
-move-result vX
+move-result REGVP#2
 
-if-eqz vX, :cond_nativeforge_skip
+if-eqz REGVP#2, :cond_nativeforge_skip
 
-const/4 vY, 0x0
+const/4 REGVP, 0x0
 
 :cond_nativeforge_skip
 ```
 
 #### How to select the registers
 
-The hook must replace the boolean result produced by `notAllowCaptureDisplay`. Therefore, the register used by the original `move-result` must also be used by `const/4 ... 0x0` in the inserted hook. The other register used by the hook's `move-result` stores the feature-enabled check and must be a suitable temporary register.
+First, map `REGVP`, `REGVP#2`, and `REGVP#3` from the matched `notAllowCaptureDisplay` invoke instruction using the positional rules in [Register Selection](#2-register-selection). Then check the following result instruction: the register used by the original `move-result` must also be used by `const/4 ... 0x0` because the hook overrides that boolean result. The register used by the inserted `move-result` for the feature-enabled check must be a suitable temporary register that can safely be overwritten at this point in the method.
 
 Example 1 — original method:
 
@@ -495,9 +497,9 @@ return-void
 
 For all four methods, ensure the referenced local registers exist, and use a unique label within each method.
 
-## 5. Add NativeForgeRom Runtime Files
+## 5. Add NativeForge Runtime Files
 
-Copy the matching files from the same NativeForgeRom release into the ROM:
+Copy the matching files from the same NativeForge release into the ROM:
 
 | File | Destination | Permissions | Owner:Group |
 |---|---|---:|---|
@@ -557,7 +559,7 @@ No other SELinux policy or file-metadata changes are required for this integrati
 
 ## 7. Settings Integration
 
-The Settings integration requires modifying the existing Settings resources and importing the NativeForgeRom Settings DEX.
+The Settings integration requires modifying the existing Settings resources and importing the NativeForge Settings DEX.
 
 ### 7.1 Modify `other_personal_settings.xml`
 
@@ -575,7 +577,7 @@ Find the following `PreferenceCategory`:
     android:key="special_feature_category">
 ```
 
-Insert the NativeForgeRom preference immediately after the opening `PreferenceCategory` tag:
+Insert the NativeForge preference immediately after the opening `PreferenceCategory` tag:
 
 ```xml
 <com.android.settingslib.miuisettings.preference.Preference
@@ -624,7 +626,7 @@ After completing these steps, rebuild the Settings APK and use it in the ROM.
 
 1. Rebuild `framework.jar` and `services.jar` after all Smali and DEX changes.
 2. Replace the corresponding files in the unpacked ROM.
-3. Copy the NativeForgeRom runtime files to their destinations listed above.
+3. Copy the NativeForge runtime files to their destinations listed above.
 4. Apply the matching SELinux policy and file metadata changes.
 5. If you modified `Settings.apk`, place it in `system_ext/priv-app/Settings` and remove the old `system_ext/priv-app/Settings/oat` directory if it exists.
 6. Remove the relevant ART/ODEX cache and metadata files after replacing the framework JARs. Follow the **ART/ODEX Cleanup** list in the [Automatic Patcher Guide](Automatic%20Patcher%20Guide.md).
