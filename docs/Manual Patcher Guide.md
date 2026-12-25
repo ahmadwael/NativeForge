@@ -497,7 +497,86 @@ return-void
 
 For all four methods, ensure the referenced local registers exist, and use a unique label within each method.
 
-## 5. Add NativeForge Runtime Files
+## 5. Patch Settings.apk
+
+The Settings integration requires modifying the existing Settings resources and importing the NativeForge Settings DEX.
+
+> **Warning:** Using patched `Settings.apk` requires to use Apk protection remove or Disable Signature Verification (core patch) You can use DNA Mod By WaelOS to use one of them or use Root Module from [Amogus Discussion](https://t.me/bootloop_discussion)
+
+    Apk Protection Remove:
+    ✓ Minimal changes, safer and more stable
+    ✓ Allows using modified apps when placed in Rom
+    ✗ Cannot install modified apps directly
+    ✗ Does NOT disable APK signature verification completely
+    
+    Disable Signature Verification (Core Patch):
+    ✓ Allows directly installing modified APKs
+    ✓ Fully disables APK signature verification
+    ✓ Equivalent to Core Patch from LSPosed
+    ✓ Useful for getting MIUI Launcher running on POCO devices and for installing modified apps directly
+
+### 5.1 Modify `other_personal_settings.xml`
+
+Open:
+
+```text
+res/xml/other_personal_settings.xml
+```
+
+Find the following `PreferenceCategory`:
+
+```xml
+<PreferenceCategory
+    android:title="@string/miui_special_feature"
+    android:key="special_feature_category">
+```
+
+Insert the NativeForge preference immediately after the opening `PreferenceCategory` tag:
+
+```xml
+<com.android.settingslib.miuisettings.preference.Preference
+    android:key="device_spoof_pif_settings"
+    android:title="NativeForge Settings"
+    android:summary="Manage PIF, Play Integrity, Bootloader spoof, App spoofing, and HMA"
+    android:fragment="com.android.settings.NativeForge.SpoofSettingsFragment"
+    settings:showRightArrow="true"/>
+```
+
+### 5.2 Add `device_spoof_pif_settings.xml`
+
+Add the file `device_spoof_pif_settings.xml` to the Settings APK resource directory:
+
+```text
+res/xml/device_spoof_pif_settings.xml
+```
+
+### 5.3 Update `resources.arsc`
+
+Register the new XML resource in `resources.arsc`.
+
+In the `xml` section, add the resource path:
+
+```xml
+<path name="device_spoof_pif_settings">res/xml/device_spoof_pif_settings.xml</path>
+```
+
+In `type-info`, add an entry for the same resource name and assign the next available resource ID according to the existing ID sequence:
+
+```xml
+<entry id="0x7xxxxxxxx" name="device_spoof_pif_settings" />
+```
+
+The ID above is a placeholder. Determine the correct ID from the target APK's existing resource entries and maintain the resource ID sequence; do not copy the placeholder literally.
+
+### 5.4 Import `classesSettings.dex`
+
+Import `classesSettings.dex` into the Settings APK.
+
+This is the only DEX file that needs to be imported for the Settings integration. Do not import `classesNative.dex` here; that DEX belongs to the `framework.jar` integration described in Section 3.
+
+After completing these steps, rebuild the Settings APK and use it in the ROM.
+ 
+## 6. Add NativeForge Runtime Files
 
 Copy the matching files from the same NativeForge release into the ROM:
 
@@ -509,7 +588,7 @@ Copy the matching files from the same NativeForge release into the ROM:
 
 Use the exact file names shown above. These are the names used by the current patch script.
 
-## 6. SELinux and File Metadata
+## 7. SELinux and File Metadata
 
 Three changes are required to integrate `nativeforgehelper` into the ROM's SELinux policy and filesystem metadata.
 
