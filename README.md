@@ -32,12 +32,7 @@ NativeForgeRom supports two deployment approaches:
 
 Settings integration is optional. When the system Settings application is not patched, **Native Manager** can be used instead and requires root access.
 
-## Documentation
-
-- [Automatic Patcher Guide](docs/Automatic%20Patcher%20Guide.md) — setup, required input files, running the patcher, and replacing the generated files.
-- [Manual Patcher Guide](docs/Manual%20Patcher%20Guide.md) — manual framework and services patching, runtime files, and ROM integration.
-
-## Status
+## Status & Compatibility
 
 NativeForgeRom is primarily designed for **Xiaomi HyperOS**. It has been tested on:
 
@@ -52,6 +47,11 @@ NativeForgeRom may work on other Android systems, but they have not been tested.
 - Instead, use the **`Native-Manager.apk`** application included in the project files under [Releases](https://github.com/ahmadwael/NativeForgeRom/releases).
 - Native Manager requires **root access** to work.
 - Use Native Manager to configure and customize NativeForgeRom settings.
+
+## Documentation
+
+- [Automatic Patcher Guide](docs/Automatic%20Patcher%20Guide.md) — setup, required input files, running the patcher, and replacing the generated files.
+- [Manual Patcher Guide](docs/Manual%20Patcher%20Guide.md) — manual framework and services patching, runtime files, and ROM integration.
 
 ## License
 
