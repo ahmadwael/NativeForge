@@ -2,7 +2,7 @@
 
 **Tested on HyperOS 4 / Android 17 and HyperOS 3 / Android 16**
 
-This guide describes the manual framework-patching steps represented by the current NativeForge patch script. It is intended for users who want to apply the framework and services hooks themselves instead of running the automatic patcher.
+This guide describes the manual framework-patching steps represented by the current NativeForgeRom patch script. It is intended for users who want to apply the framework and services hooks themselves instead of running the automatic patcher.
 
 > **Recommendation:** It is recommended to use the **[Automatic Patcher Guide](Automatic%20Patcher%20Guide.md)** and the automatic patcher whenever possible. The automatic method is easier and handles the patching steps for you. Use this manual guide if you prefer to apply the changes yourself or need to customize the process.
 
@@ -16,7 +16,7 @@ Before starting:
 - Make backup copies of every original file before changing it.
 - Decompile or extract the Smali classes from `framework.jar` and `services.jar`.
 - Have a Smali assembler and DEX/JAR editing tool available.
-- Obtain the matching NativeForge DEX and native files from the same project release.
+- Obtain the matching NativeForgeRom DEX and native files from the same project release.
 
 The hook calls in this guide target:
 
@@ -24,7 +24,7 @@ The hook calls in this guide target:
 Landroid/security/NativeForge/NativeForgeHook;
 ```
 
-Make sure the injected NativeForge DEX contains this exact class and the methods referenced below. Class names and package paths are case-sensitive.
+Make sure the injected NativeForgeRom DEX contains this exact class and the methods referenced below. Class names and package paths are case-sensitive.
 
 ## 2. Register Selection
 
@@ -45,13 +45,13 @@ The two hooks below show how to identify the required registers in the original 
 
 Apply the following changes to the indicated classes and methods.
 
-### 3.1 Import the NativeForge DEX
+### 3.1 Import the NativeForgeRom DEX
 
-Before making any framework Smali changes, import the NativeForge DEX file named `classesNative.dex` into `framework.jar`.
+Before making any framework Smali changes, import the NativeForgeRom DEX file named `classesNative.dex` into `framework.jar`.
 
-Importing the DEX first ensures that the NativeForge hook class is included in the framework JAR while you apply the Smali calls that reference it.
+Importing the DEX first ensures that the NativeForgeRom hook class is included in the framework JAR while you apply the Smali calls that reference it.
 
-### 3.2 Initialize NativeForge
+### 3.2 Initialize NativeForgeRom
 
 **Class:** `Landroid/app/ActivityThread;`
 
@@ -355,7 +355,7 @@ return v1
 :cond_xxx
 ```
 
-Here, `v2` is the caller UID because it is the integer argument to `isCallerSameApp`. Therefore, the first argument of the NativeForge hook must use `v2`:
+Here, `v2` is the caller UID because it is the integer argument to `isCallerSameApp`. Therefore, the first argument of the NativeForgeRom hook must use `v2`:
 
 ```smali
 invoke-static {v2, v3, p5}, Landroid/security/NativeForge/NativeForgeHook;->shouldHideApp(ILjava/lang/String;I)Z
@@ -495,9 +495,9 @@ return-void
 
 For all four methods, ensure the referenced local registers exist, and use a unique label within each method.
 
-## 5. Add NativeForge Runtime Files
+## 5. Add NativeForgeRom Runtime Files
 
-Copy the matching files from the same NativeForge release into the ROM:
+Copy the matching files from the same NativeForgeRom release into the ROM:
 
 | File | Destination | Permissions | Owner:Group |
 |---|---|---:|---|
@@ -557,7 +557,7 @@ No other SELinux policy or file-metadata changes are required for this integrati
 
 ## 7. Settings Integration
 
-The Settings integration requires modifying the existing Settings resources and importing the NativeForge Settings DEX.
+The Settings integration requires modifying the existing Settings resources and importing the NativeForgeRom Settings DEX.
 
 ### 7.1 Modify `other_personal_settings.xml`
 
@@ -575,7 +575,7 @@ Find the following `PreferenceCategory`:
     android:key="special_feature_category">
 ```
 
-Insert the NativeForge preference immediately after the opening `PreferenceCategory` tag:
+Insert the NativeForgeRom preference immediately after the opening `PreferenceCategory` tag:
 
 ```xml
 <com.android.settingslib.miuisettings.preference.Preference
@@ -624,7 +624,7 @@ After completing these steps, rebuild the Settings APK and use it in the ROM.
 
 1. Rebuild `framework.jar` and `services.jar` after all Smali and DEX changes.
 2. Replace the corresponding files in the unpacked ROM.
-3. Copy the NativeForge runtime files to their destinations listed above.
+3. Copy the NativeForgeRom runtime files to their destinations listed above.
 4. Apply the matching SELinux policy and file metadata changes.
 5. If you modified `Settings.apk`, place it in `system_ext/priv-app/Settings` and remove the old `system_ext/priv-app/Settings/oat` directory if it exists.
 6. Remove the relevant ART/ODEX cache and metadata files after replacing the framework JARs. Follow the **ART/ODEX Cleanup** list in the [Automatic Patcher Guide](Automatic%20Patcher%20Guide.md).
