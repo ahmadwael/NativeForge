@@ -37,14 +37,6 @@ Settings integration is optional. When the system Settings application is not pa
 - [Automatic Patcher Guide](docs/Automatic%20Patcher%20Guide.md) — setup, required input files, running the patcher, and replacing the generated files.
 - [Manual Patcher Guide](docs/Manual%20Patcher%20Guide.md) — manual framework and services patching, runtime files, and ROM integration.
 
-## Scope
-
-NativeForgeRom provides:
-
-- Native spoofing and Play Integrity-related framework modifications.
-- `FLAG_SECURE`-related framework modifications.
-- Additional Android framework patches.
-
 ## Status
 
 NativeForgeRom is primarily designed for **Xiaomi HyperOS**. It has been tested on:
