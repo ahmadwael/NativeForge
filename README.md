@@ -1,14 +1,36 @@
 # NativeForgeRom
 
-**Advanced Android Framework Modification & Patching Toolkit**
+**Advanced Android Framework Modification, Spoofing & ROM Patching Toolkit**
 
 Developed by **[Ahmad Wael](https://github.com/ahmadwael)**  
 Repository: [ahmadwael/NativeForgeRom](https://github.com/ahmadwael/NativeForgeRom)
 
-NativeForgeRom is an Android framework modification and patching toolkit. It is an independently maintained derivative project based on **FrameworkForgePatcher**, originally created by **[Jefino9488](https://github.com/Jefino9488)**.
+NativeForgeRom is a toolkit for modifying Android framework and system components to customize selected system behaviors. It combines framework-level patches, runtime components, and configuration tools in a single patching workflow.
+
+NativeForgeRom is an independently maintained derivative project based on **FrameworkForgePatcher**, originally created by **[Jefino9488](https://github.com/Jefino9488)**.
 
 Original project: [FrameworkForgePatcher](https://github.com/FrameworksForge/FrameworkForgePatcher)  
-Upstream license attribution link: [Jefino9488/FrameworkForgePatcher](https://github.com/Jefino9488/FrameworkForgePatcher)
+Upstream license attribution: [Jefino9488/FrameworkForgePatcher](https://github.com/Jefino9488/FrameworkForgePatcher)
+
+## Features
+
+- **Native Spoofing:** Customize supported device identity, build information, and system properties.
+- **Play Integrity & PIF:** Framework-level modifications and controls for supported PIF profiles and target applications.
+- **Keybox & Attestation:** Keybox management and certificate/attestation-related framework components.
+- **App Spoofing:** Configure device profiles for supported individual applications.
+- **HMA (Hide My Apps):** Control application visibility through supported hiding and caller-visibility rules.
+- **Secure Flag Control:** Modify handling of secure-window restrictions related to screenshots and screen recording.
+- **Settings Integration:** Optional integration of NativeForgeRom controls into the system Settings application.
+- **Native Manager:** A separate application for managing supported features when Settings integration is not used.
+
+## Deployment Methods
+
+NativeForgeRom supports two deployment approaches:
+
+- **Inside ROM:** Apply the patches to an unpacked ROM and integrate the generated files into the system image.
+- **Root Module:** Package the generated components for installation through a supported root-module environment.
+
+Settings integration is optional. When the system Settings application is not patched, **Native Manager** can be used instead and requires root access.
 
 ## Documentation
 
