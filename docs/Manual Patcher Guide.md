@@ -348,13 +348,13 @@ return REGVP#4
 The condition label may have a different name in your build. Insert the following block immediately after the target label:
 
 ```smali
-move/from16 v5, p5
-
 invoke-interface/range {p1 .. p1}, Lcom/android/server/pm/pkg/PackageStateInternal;->getPackageName()Ljava/lang/String;
 
 move-result-object REGVP#2
 
-invoke-static {REGVP#3, REGVP#2, v5}, Landroid/security/NativeForge/NativeForgeHook;->shouldHideApp(ILjava/lang/String;I)Z
+if-eqz REGVP#2, :cond_nativeforge_skip
+
+invoke-static {REGVP#3, REGVP#2}, Landroid/security/NativeForge/NativeForgeHook;->shouldHideApp(ILjava/lang/String;)Z
 
 move-result REGVP#2
 
