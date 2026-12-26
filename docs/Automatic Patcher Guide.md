@@ -1,6 +1,6 @@
 # Automatic Patcher Guide
 
-**Tested on HyperOS 4 / Android 17 and HyperOS 3 / Android 16**
+**Tested on HyperOS 4 / Android 17, HyperOS 3 / Android 16, and HyperOS 2 / Android 15**
 
 ## 1. Download and Setup
 
