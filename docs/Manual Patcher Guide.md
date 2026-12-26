@@ -1,6 +1,6 @@
 # Manual Patcher Guide
 
-**Tested on HyperOS 4 / Android 17 and HyperOS 3 / Android 16**
+**Tested on HyperOS 4 / Android 17, HyperOS 3 / Android 16, and HyperOS 2 / Android 15**
 
 This guide describes the manual framework-patching steps represented by the current NativeForge patch script. It is intended for users who want to apply the framework and services hooks themselves instead of running the automatic patcher.
 
