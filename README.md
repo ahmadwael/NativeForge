@@ -18,6 +18,7 @@ NativeForgeRom is primarily designed for **Xiaomi HyperOS**. It has been tested 
 
 - **HyperOS 4 — Android 17**
 - **HyperOS 3 — Android 16**
+- **HyperOS 2 — Android 15**
 
 NativeForgeRom may work on other Android systems, but they have not been tested. If you choose to try it on an untested system, do so at your own risk.
 
